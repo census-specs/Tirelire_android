@@ -93,7 +93,7 @@ def write_shortcuts():
     # Ajouter les libellés français des raccourcis
     strings_path = RES_DIR / "values" / "tirelire_strings.xml"
     strings_path.parent.mkdir(parents=True, exist_ok=True)
-    strings_xml = """<?xml version="1.0" encoding="utf-8"?>
+    strings_xml = r"""<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="shortcut_add_short">Ajouter</string>
     <string name="shortcut_add_long">Ajouter de l\'argent</string>
