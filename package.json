@@ -1,0 +1,16 @@
+{
+  "name": "tirelire",
+  "version": "4.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Vos projets, un FCFA à la fois — application mobile d'épargne par projets",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js",
+    "start": "node server.js",
+    "lint": "node --check server.js && node --check config.js && node --check sw.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
