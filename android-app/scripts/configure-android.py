@@ -28,12 +28,13 @@ def inject_bridge():
     html = WWW_INDEX.read_text(encoding="utf-8")
     tag = '<script src="capacitor-bridge.js"></script>'
     if tag not in html:
-        if "</body>" in html:
-            html = html.replace("</body>", f"{tag}\n</body>", 1)
+        pos = html.lower().rfind("</body>")
+        if pos != -1:
+            html = html[:pos] + f"{tag}\n" + html[pos:]
         else:
             html += f"\n{tag}\n"
         WWW_INDEX.write_text(html, encoding="utf-8")
-        print("Pont capacitor-bridge.js injecté dans www/index.html")
+        print("Pont capacitor-bridge.js injecté juste avant la balise </body> finale.")
 
 
 def read_app_version():
