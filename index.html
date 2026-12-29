@@ -722,7 +722,11 @@ body.wg-on .month-card{display:none!important;}
 .ab-card b{font-size:15px;}
 .ab-made{text-align:center;margin:18px 0 6px;font-size:14px;font-weight:650;line-height:1.5;}
 .ab-links{display:flex;gap:8px;margin-top:12px;}
-.ab-links a,.ab-links button{flex:1;text-align:center;padding:12px;border-radius:14px;background:var(--mint-100);color:var(--forest-700);font-weight:650;font-size:14px;text-decoration:none;}
+.ab-links a,.ab-links button{flex:1;text-align:center;padding:12px;border-radius:14px;background:var(--mint-100);color:var(--forest-700);font-weight:650;font-size:14px;text-decoration:none;border:none;transition:transform .12s,opacity .15s;}
+.ab-links a:active,.ab-links button:active{transform:scale(.97);opacity:.92;}
+.ab-links a.ab-gh{background:#0D1117;color:#fff;border:1px solid rgba(255,255,255,.18);}
+.ab-links a.ab-yt{background:#DC2626;color:#fff;}
+.ab-links button.ab-nw{background:#1E3A8A;color:#fff;}
 @media (prefers-reduced-motion:reduce){.wn-head,.wn-ver{animation:none!important;}}
 /* ═══════ v2.9 : SAUVEGARDE ═══════ */
 .bk-file{background:var(--mint-100);border-radius:13px;padding:11px 13px;margin-bottom:10px;}
@@ -1045,7 +1049,7 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
 .st-btn-pri:active{background:var(--forest-700);color:#fff;}
 #settingsSheet .st-note{font-size:12px;color:var(--muted);line-height:1.45;padding:2px 4px 0;margin:0;}
 #settingsSheet #cloudItem{padding:14px 16px;margin-bottom:14px;}
-#settingsSheet .tag-row{background:var(--card);}
+#settingsSheet .tag-row{background:transparent;}
 @media (min-width:600px){
   #settingsSheet{max-width:540px;margin:0 auto;border-radius:26px 26px 0 0;box-shadow:0 -12px 48px -18px rgba(14,42,28,.35);}
 }
@@ -3718,7 +3722,7 @@ function openAbout(){
   h+='<div class="ab-card"><small>L\'application</small>Épargne par projets en FCFA : caisse réelle, tags, défis à cocher, transferts, projets réalisés. Gratuite, privée et utilisable hors ligne. Vos données restent sur votre appareil.</div>';
   h+='<div class="ab-card"><small>Version</small><b>'+APP_VERSION+'</b> · '+esc(CHANGELOG[0].t)+'</div>';
   h+='<div class="ab-card"><small>Auteur</small><b>Pierre Valdeze MBOM MBOM</b><br>Agro-statisticien · Fondateur d\'Exceller chez Pierre · Créateur de Nuru Analytics</div>';
-  h+='<div class="ab-links"><a href="https://github.com/census-specs/tirelire" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@excellerchezpierre" target="_blank" rel="noopener">YouTube</a><button type="button" id="abNews">Nouveautés</button></div>';
+  h+='<div class="ab-links"><a class="ab-gh" href="https://github.com/census-specs/tirelire" target="_blank" rel="noopener">GitHub</a><a class="ab-yt" href="https://www.youtube.com/@excellerchezpierre" target="_blank" rel="noopener">YouTube</a><button type="button" class="ab-nw" id="abNews">Nouveautés</button></div>';
   h+='<div class="ab-made">Fait avec 💚 au Cameroun<br>par Pierre Valdeze MBOM MBOM</div>';
   document.getElementById('aboutBody').innerHTML=h;
   document.getElementById('abNews').addEventListener('click',()=>{closeAllSheets();showWhatsNew(true);});
@@ -4253,7 +4257,7 @@ function renderCloudSettings(){
   d.textContent=(cloudSess.username?'@'+cloudSess.username+' · ':'')+cloudSess.user.email;
   const t={ok:'☁ Synchronisé · '+cloudAgo(syncMeta.last),syncing:'☁ Synchronisation…',offline:'Hors ligne : synchro dès le retour du réseau',error:'⚠ '+(cloudMsg||'Erreur de synchronisation'),conflict:'⚠ Données à fusionner : touchez « Synchroniser »',idle:'☁ Connecté'}[cloudState]||'';
   st.textContent=t;st.className='cloud-st'+(cloudState==='error'?' err':(cloudState==='conflict'||cloudState==='offline')?' warn':'');
-  bt.innerHTML='<button class="export-btn" id="cloudNow">Synchroniser</button><button class="export-btn danger" id="cloudOut">Se déconnecter</button>'+(hasPre?'<button class="export-btn" id="cloudRestore" style="flex-basis:100%">Restaurer la copie d\'avant synchro</button>':'');
+  bt.innerHTML='<button class="export-btn" id="cloudNow">Synchroniser</button><button class="export-btn danger" id="cloudOut">Se déconnecter</button>'+(hasPre?'<button class="export-btn" id="cloudRestore" style="grid-column:1/-1;width:100%">Restaurer la copie d\'avant synchro</button>':'');
   document.getElementById('cloudNow').onclick=()=>{cloudSync({manual:true,force:true});};
   document.getElementById('cloudOut').onclick=async()=>{const r=await askModal({title:'Se déconnecter ?',msg:'Vos données restent sur cet appareil. La synchronisation s\'arrête jusqu\'à la prochaine connexion.',okLabel:'Se déconnecter',okTone:'danger'});if(r&&r.ok)cloudLogout();};
   const rb=document.getElementById('cloudRestore');if(rb)rb.onclick=cloudRestorePrelink;
