@@ -157,4 +157,77 @@ for spec in "port-mdpi:320:480" "port-hdpi:480:800" "port-xhdpi:720:1280" "port-
   make_splash "$RES/drawable-$dir/splash.png" "$w" "$h"
 done
 
-echo "Icônes adaptatives, icône de notification et écrans de démarrage générés avec succès."
+# 5. Aperçus graphiques des widgets Android (pour le sélecteur sur Android < 12)
+cat > "$TMP/preview_compact.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C2418"/><stop offset="0.55" stop-color="#123B27"/><stop offset="1" stop-color="#216140"/></linearGradient></defs>
+  <rect x="4" y="4" width="312" height="182" rx="28" fill="url(#g1)" stroke="#BDE9CD" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="20" y="20" width="34" height="34" rx="11" fill="#BDE9CD" fill-opacity="0.18"/>
+  <text x="64" y="42" fill="#E8F5ED" font-family="sans-serif" font-size="16" font-weight="700">Tirelire</text>
+  <rect x="242" y="24" width="58" height="24" rx="12" fill="#BDE9CD" fill-opacity="0.22"/>
+  <text x="271" y="40" text-anchor="middle" fill="#E5FAED" font-family="sans-serif" font-size="13" font-weight="700">68%</text>
+  <text x="20" y="76" fill="#9ECDB1" font-family="sans-serif" font-size="11" font-weight="700">TOTAL ÉPARGNÉ</text>
+  <text x="20" y="106" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="800">245 000 FCFA</text>
+  <text x="20" y="126" fill="#BDE9CD" font-family="sans-serif" font-size="12">Caisse : 35 000 FCFA</text>
+  <rect x="20" y="136" width="280" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="20" y="136" width="190" height="7" rx="3.5" fill="#BDE9CD"/>
+  <rect x="20" y="152" width="136" height="26" rx="13" fill="#2E7D52"/>
+  <text x="88" y="169" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">+ Ajouter</text>
+  <rect x="164" y="152" width="136" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.16"/>
+  <text x="232" y="169" text-anchor="middle" fill="#E8F5ED" font-family="sans-serif" font-size="12" font-weight="700">Caisse</text>
+</svg>
+SVG
+
+cat > "$TMP/preview_dashboard.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 210" width="380" height="210">
+  <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C2418"/><stop offset="0.55" stop-color="#123B27"/><stop offset="1" stop-color="#216140"/></linearGradient></defs>
+  <rect x="4" y="4" width="372" height="202" rx="28" fill="url(#g2)" stroke="#BDE9CD" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="20" y="18" width="34" height="34" rx="11" fill="#BDE9CD" fill-opacity="0.18"/>
+  <text x="64" y="34" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Tirelire</text>
+  <text x="64" y="49" fill="#9ECDB1" font-family="sans-serif" font-size="10">Tableau de bord</text>
+  <rect x="298" y="22" width="62" height="26" rx="13" fill="#BDE9CD" fill-opacity="0.22"/>
+  <text x="329" y="39" text-anchor="middle" fill="#E8FAF0" font-family="sans-serif" font-size="13" font-weight="700">68%</text>
+  <text x="20" y="84" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="800">245 000 FCFA</text>
+  <text x="360" y="82" text-anchor="end" fill="#BDE9CD" font-family="sans-serif" font-size="11">4 projets en cours</text>
+  <rect x="20" y="96" width="340" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="20" y="96" width="232" height="7" rx="3.5" fill="#BDE9CD"/>
+  <rect x="20" y="114" width="112" height="44" rx="13" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="30" y="131" fill="#9ECDB1" font-family="sans-serif" font-size="10">Caisse</text>
+  <text x="30" y="149" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700">35 000 F</text>
+  <rect x="139" y="114" width="112" height="44" rx="13" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="149" y="131" fill="#9ECDB1" font-family="sans-serif" font-size="10">Ce mois</text>
+  <text x="149" y="149" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700">25 000 F</text>
+  <rect x="258" y="114" width="102" height="44" rx="13" fill="#FFFFFF" fill-opacity="0.14"/>
+  <text x="268" y="131" fill="#9ECDB1" font-family="sans-serif" font-size="10">Objectifs</text>
+  <text x="268" y="149" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700">2/4</text>
+  <rect x="20" y="168" width="118" height="28" rx="14" fill="#2E7D52"/>
+  <text x="79" y="186" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">+ Ajouter</text>
+  <rect x="146" y="168" width="106" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.16"/>
+  <text x="199" y="186" text-anchor="middle" fill="#E8F5ED" font-family="sans-serif" font-size="12" font-weight="700">Caisse</text>
+  <rect x="260" y="168" width="100" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.16"/>
+  <text x="310" y="186" text-anchor="middle" fill="#E8F5ED" font-family="sans-serif" font-size="12" font-weight="700">Défi</text>
+</svg>
+SVG
+
+cat > "$TMP/preview_project.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 116" width="360" height="116">
+  <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102F20"/><stop offset="1" stop-color="#1D5437"/></linearGradient></defs>
+  <rect x="4" y="4" width="352" height="108" rx="26" fill="url(#g3)" stroke="#BDE9CD" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="20" y="18" width="34" height="34" rx="11" fill="#BDE9CD" fill-opacity="0.18"/>
+  <text x="64" y="34" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Nouvelle Télé</text>
+  <text x="64" y="50" fill="#9ECDB1" font-family="sans-serif" font-size="11">Reste 18 000 FCFA</text>
+  <circle cx="322" cy="35" r="18" fill="#2E7D52"/>
+  <text x="322" y="42" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="700">+</text>
+  <rect x="20" y="68" width="276" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="20" y="68" width="204" height="8" rx="4" fill="#BDE9CD"/>
+  <text x="340" y="76" text-anchor="end" fill="#BDE9CD" font-family="sans-serif" font-size="13" font-weight="700">74%</text>
+  <text x="20" y="96" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">52 000 FCFA</text>
+  <text x="340" y="96" text-anchor="end" fill="#BDE9CD" font-family="sans-serif" font-size="11">Défi · Sem. 12</text>
+</svg>
+SVG
+
+render_svg "$TMP/preview_compact.svg" "$RES/drawable/widget_preview_compact.png" 320 190
+render_svg "$TMP/preview_dashboard.svg" "$RES/drawable/widget_preview_dashboard.png" 380 210
+render_svg "$TMP/preview_project.svg" "$RES/drawable/widget_preview_project.png" 360 116
+
+echo "Icônes adaptatives, icône de notification, écrans de démarrage et aperçus widgets générés avec succès."

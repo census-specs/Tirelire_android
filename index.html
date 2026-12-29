@@ -919,6 +919,137 @@ body.has-shared .hub-btn{min-height:76px;}
 .period-chips button.sel{background:var(--forest-500);color:#fff;border-color:transparent;}
 .stat-sum{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px;}
 .remind-day{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;}
+/* Accueil en une seule vue sans défilement + widgets compacts et entiers */
+body.view-home{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;}
+body.view-home .app-header{flex:none;position:relative;z-index:1;padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:32px;border-radius:0 0 24px 24px;}
+body.view-home .hub{flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:560px;margin:0 auto;padding:0 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:visible;}
+body.view-home .sr-pill{flex:none;position:relative;z-index:5;height:42px;margin:-21px 0 8px;padding:0 14px;border-radius:14px;font-size:13.5px;}
+body.view-home .wg{flex:0 0 auto;height:auto;min-height:0;max-height:none;margin:0 -14px 4px;display:flex;flex-direction:column;overflow:visible;}
+body.view-home .wg-track{flex:none;padding:2px 14px 8px;align-items:stretch;}
+body.view-home .wg-card{height:198px;min-height:0;padding:12px 14px;border-radius:20px;flex-basis:86%;justify-content:space-between;box-shadow:0 12px 24px -16px rgba(14,42,28,.55);}
+body.view-home .wg-lbl{font-size:10.5px;}
+body.view-home .wg-dots{flex:none;margin:-2px 0 3px;padding:0;}
+body.view-home .wg-ring,body.view-home .wg-ring svg{width:50px;height:50px;}
+body.view-home .wg-ring b{font-size:12.5px;}
+body.view-home .wg-big{font-size:19px;line-height:1.1;}
+body.view-home .wg-big small{font-size:11px;}
+body.view-home .wg-sub{font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+body.view-home .wg-top{margin-top:4px;gap:10px;}
+body.view-home .wg-top>div:last-child{min-width:0;flex:1;}
+body.view-home .wg-cells{display:grid;grid-template-columns:1fr 1fr;margin-top:6px;gap:6px;}
+body.view-home .wg-cash .wg-big{margin-top:4px!important;}
+body.view-home .wg-cash .wg-cells{margin-bottom:4px!important;}
+body.view-home .wg-evo .wg-big{margin-top:4px!important;font-size:19px!important;}
+body.view-home .wg-cell{padding:5px 9px;border-radius:11px;min-width:0;}
+body.view-home .wg-cell small{font-size:9px;}
+body.view-home .wg-cell b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+body.view-home .wg-bars{height:60px;margin:16px 0 18px;}
+body.view-home .wg-bars i{max-height:100%;}
+body.view-home .wg-bars i u{font-size:9px;}
+body.view-home .wg-bars i em{font-size:9px;}
+body.view-home .wg-cashbtn{margin-top:6px;gap:7px;}
+body.view-home .wg-cashbtn button{padding:7px 10px;font-size:11.5px;border-radius:11px;}
+body.view-home .wg-sel{padding:7px 10px;margin-top:6px;font-size:12.5px;border-radius:11px;}
+body.view-home .wg-addrow{margin-top:6px;gap:7px;}
+body.view-home .wg-in{padding:7px 10px;font-size:16px;margin-top:0;border-radius:11px;}
+body.view-home .wg-go{height:36px;margin-top:0;padding:0 13px;font-size:13px;border-radius:11px;}
+body.view-home .wg-chips{margin-top:6px;gap:5px;}
+body.view-home .wg-chips button{padding:6px 0;font-size:11.5px;border-radius:9px;}
+body.view-home .wg-hint{font-size:10.5px;margin-top:4px;min-height:13px;}
+body.view-home .wg-list{gap:6px;margin-top:6px;}
+body.view-home .wg-item{padding:7px 10px;border-radius:12px;}
+body.view-home .wg-item .wgt b{font-size:12.5px;}
+body.view-home .wg-item .wgt small{font-size:10.5px;}
+body.view-home .wg-chk{width:32px;height:32px;border-radius:10px;}
+body.view-home .wg-qmark{height:16px;font-size:38px;}
+body.view-home .wg-q{font-size:15px;line-height:1.28;margin-top:4px;}
+body.view-home .wg-qcat{font-size:10px;margin-top:6px;}
+body.view-home .wg-prog{margin-top:8px;}
+body.view-home .hub-month{flex:none;margin:0 0 6px;padding:7px 11px;}
+body.view-home .hub-grid{flex:1 1 auto;min-height:0;max-height:none;margin-top:4px;gap:8px;grid-template-rows:repeat(3,minmax(0,1fr));}
+body.view-home .hub-btn{min-height:0;height:100%;padding:8px 9px;gap:4px;border-radius:17px;justify-content:center;}
+body.view-home .hub-ic{width:34px;height:34px;border-radius:11px;}
+body.view-home .hub-ic svg{width:19px;height:19px;}
+body.view-home .hub-lbl{font-size:12.5px;line-height:1.15;}
+body.view-home .hub-sub{font-size:10px;margin-top:1px;}
+body.view-home .hub-wide{flex:none;margin-top:7px;padding:8px 12px;border-radius:16px;}
+body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:11px;}
+@media (max-height:700px){
+  body.view-home .app-header{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:28px;}
+  body.view-home .sr-pill{height:38px;margin:-19px 0 6px;}
+  body.view-home .wg-card{height:184px;padding:10px 12px;}
+  body.view-home .wg-cell{padding:4px 7px;}
+  body.view-home .wg-cell b{font-size:11px;}
+  body.view-home .wg-bars{height:50px;margin:14px 0 16px;}
+  body.view-home .hub-grid{gap:6px;}
+  body.view-home .hub-btn{padding:6px 8px;gap:3px;}
+  body.view-home .hub-ic{width:30px;height:30px;}
+  body.view-home .hub-ic svg{width:17px;height:17px;}
+}
+/* ═══════ RÉGLAGES PAR ONGLETS THÉMATIQUES ═══════ */
+#settingsSheet{display:flex;flex-direction:column;overflow:hidden;padding:10px 0 0;height:min(86dvh,660px);max-height:92dvh;background:var(--card);}
+#settingsSheet .grabber{flex:none;margin:0 auto 10px;}
+.st-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px 20px;gap:12px;}
+#settingsSheet .st-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.45px;line-height:1.15;}
+.st-close{width:40px;height:40px;border-radius:12px;background:var(--input-bg);color:var(--muted);display:grid;place-items:center;flex:none;transition:background .15s,color .15s,transform .12s;}
+.st-close:active{transform:scale(.93);}
+.st-close:focus-visible,.st-tab:focus-visible,.st-rowbtn:focus-visible{outline:2px solid var(--forest-500);outline-offset:2px;}
+.st-tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 14px 4px;padding:4px;border-radius:16px;background:var(--input-bg);border:1px solid var(--line);}
+.st-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:54px;padding:6px 2px;border-radius:12px;background:transparent;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:-.1px;transition:background .18s ease,color .18s ease,transform .12s ease,box-shadow .18s ease;min-width:0;}
+.st-tab svg{width:19px;height:19px;flex:none;transition:transform .18s ease;}
+.st-tab span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1;}
+.st-tab:active{transform:scale(.95);}
+.st-tab.active{background:var(--card);color:var(--forest-700);box-shadow:0 2px 8px -2px rgba(14,42,28,.16);}
+.st-tab.active svg{transform:translateY(-1px);}
+[data-theme="dark"] .st-tab.active{background:var(--forest-700);color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.55);}
+.st-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 18px calc(env(safe-area-inset-bottom) + 22px);}
+.st-panel{display:none;}
+.st-panel.active{display:block;animation:stPanelIn .18s cubic-bezier(.16,1,.3,1);}
+@keyframes stPanelIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.st-sec{font-size:12px;font-weight:700;color:var(--muted);margin:4px 4px 8px;letter-spacing:.1px;}
+.st-sec:not(:first-child){margin-top:16px;}
+.st-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:0 14px;margin-bottom:12px;}
+#settingsSheet .setting-item{display:flex;align-items:center;justify-content:space-between;padding:13px 0;min-height:60px;border-bottom:1px solid var(--line);gap:12px;}
+#settingsSheet .setting-item.st-stack{display:block;padding:14px 0;}
+#settingsSheet .st-card>.setting-item:last-child{border-bottom:none;}
+.st-lead{display:flex;align-items:center;gap:12px;min-width:0;flex:1;}
+.st-txt{min-width:0;flex:1;}
+.st-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;}
+.st-ico.c-green{background:rgba(46,125,82,.13);color:#2E7D52;}
+.st-ico.c-violet{background:rgba(124,58,237,.12);color:#7C3AED;}
+.st-ico.c-amber{background:rgba(217,119,6,.13);color:#B45309;}
+.st-ico.c-blue{background:rgba(37,99,235,.12);color:#2563EB;}
+.st-ico.c-teal{background:rgba(13,148,136,.13);color:#0F766E;}
+.st-ico.c-slate{background:rgba(71,85,105,.12);color:#475569;}
+.st-ico.c-red{background:rgba(220,38,38,.11);color:#DC2626;}
+[data-theme="dark"] .st-ico.c-green{background:rgba(74,155,110,.22);color:#86D4A7;}
+[data-theme="dark"] .st-ico.c-violet{background:rgba(139,92,246,.22);color:#C4B5FD;}
+[data-theme="dark"] .st-ico.c-amber{background:rgba(245,158,11,.2);color:#FCD34D;}
+[data-theme="dark"] .st-ico.c-blue{background:rgba(59,130,246,.22);color:#93C5FD;}
+[data-theme="dark"] .st-ico.c-teal{background:rgba(20,184,166,.22);color:#5EEAD4;}
+[data-theme="dark"] .st-ico.c-slate{background:rgba(148,163,184,.18);color:#CBD5E1;}
+[data-theme="dark"] .st-ico.c-red{background:rgba(248,113,113,.18);color:#FCA5A5;}
+#settingsSheet .setting-label{font-size:14.2px;font-weight:650;line-height:1.25;}
+#settingsSheet .setting-desc{font-size:12.2px;color:var(--muted);margin-top:2px;line-height:1.35;}
+#settingsSheet .st-action{width:auto;min-height:40px;padding:0 15px;border-radius:12px;font-size:13px;font-weight:700;flex:none;white-space:nowrap;}
+#settingsSheet .segmented{margin-top:12px;background:var(--card);border:1px solid var(--line);}
+#settingsSheet .segmented button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 6px;}
+#settingsSheet .segmented button.sel{background:var(--forest-500);color:#fff;box-shadow:0 2px 8px -2px rgba(46,125,82,.4);}
+[data-theme="dark"] #settingsSheet .segmented button.sel{background:var(--forest-500);color:#fff;}
+.st-rowbtn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 0;min-height:60px;background:none;color:var(--ink);text-align:left;transition:opacity .15s,transform .12s;}
+.st-rowbtn:active{opacity:.75;transform:scale(.99);}
+.st-chev{color:var(--muted);flex:none;opacity:.7;}
+.st-btn-ic{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:13px;width:100%;}
+.st-btn-ic svg{width:17px;height:17px;flex:none;}
+.st-btn-pri{background:var(--forest-500);color:#fff;border:none;box-shadow:0 6px 14px -8px rgba(14,42,28,.55);}
+.st-btn-pri:active{background:var(--forest-700);color:#fff;}
+#settingsSheet .st-note{font-size:12px;color:var(--muted);line-height:1.45;padding:2px 4px 0;margin:0;}
+#settingsSheet #cloudItem{padding:14px 16px;margin-bottom:14px;}
+#settingsSheet .tag-row{background:var(--card);}
+@media (min-width:600px){
+  #settingsSheet{max-width:540px;margin:0 auto;border-radius:26px 26px 0 0;box-shadow:0 -12px 48px -18px rgba(14,42,28,.35);}
+}
+@media (prefers-reduced-motion:reduce){.st-panel.active,.st-tab,.st-tab svg{animation:none;transition:none;}}
 </style>
 </head>
 <body>
@@ -1274,33 +1405,271 @@ body.has-shared .hub-btn{min-height:76px;}
   <button class="btn-primary btn-block" id="savePayroll">Valider la paie</button>
 </div>
 
-<div class="sheet" id="settingsSheet">
+<div class="sheet" id="settingsSheet" aria-label="Réglages">
   <div class="grabber"></div>
-  <h2>Réglages</h2>
-  <div class="setting-item" style="display:block;"><div class="setting-label" style="margin-bottom:10px;">Thème</div><div class="segmented" id="themeSeg"><button data-mode="light">Clair</button><button data-mode="dark">Sombre</button><button data-mode="auto">Auto</button></div></div>
-  <div class="setting-item"><div><div class="setting-label">Code PIN</div><div class="setting-desc">Protéger l'accès à l'application</div></div><div class="switch" id="pinToggle" role="switch" aria-checked="false" tabindex="0"></div></div>
-  <div class="setting-item" id="pinChangeItem" style="display:none"><div><div class="setting-label">Modifier le code PIN</div><div class="setting-desc">Changer votre code à 4 chiffres</div></div><button class="export-btn" id="changePinBtn" style="width:auto;padding:9px 14px;">Changer</button></div>
-  <div class="setting-item"><div><div class="setting-label">Déverrouillage biométrique</div><div class="setting-desc" id="bioDesc">Utiliser l'empreinte digitale</div></div><div class="switch" id="bioToggle" role="switch" aria-checked="false" tabindex="0"></div></div>
-  <div class="setting-item"><div><div class="setting-label">Installer l'application</div><div class="setting-desc" id="installDesc">Plein écran et utilisation hors ligne</div></div><button class="export-btn" id="installBtn" style="width:auto;padding:9px 14px;">Installer</button></div>
-  <div class="setting-item"><div><div class="setting-label">Notifications</div><div class="setting-desc" id="notifDesc">Recevoir les rappels d'épargne</div></div><button class="export-btn" id="notifBtn" style="width:auto;padding:9px 14px;">Activer</button></div>
-  <div class="setting-item"><div><div class="setting-label">Widgets d'accueil</div><div class="setting-desc">Statistiques, ajout rapide, défis et citations</div></div><div class="switch" id="wgToggle" role="switch" aria-checked="true" tabindex="0"></div></div>
-  <div class="setting-item" style="display:block;">
-    <div class="setting-label">Mes tags</div>
-    <div class="setting-desc" style="margin-bottom:8px;">Classez vos projets par type, avec une icône et une couleur</div>
-    <div id="tagsSettingsList"></div>
-    <button class="export-btn" id="addTagBtn" style="margin-top:12px;">+ Nouveau tag</button>
+  <div class="st-head">
+    <h2>Réglages</h2>
+    <button type="button" class="st-close" id="settingsClose" aria-label="Fermer les réglages">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
   </div>
-  <div class="setting-item" style="display:none;" id="cloudItem">
-    <div style="flex:1;min-width:0;"><div class="setting-label">Compte &amp; synchronisation</div><div class="setting-desc" id="cloudDesc"></div><div class="cloud-st" id="cloudSt"></div><div class="export-row" id="cloudBtns" style="margin-top:10px;"></div></div>
+
+  <div class="st-tabs" id="settingsTabs" role="tablist" aria-label="Catégories des réglages">
+    <button type="button" class="st-tab active" role="tab" aria-selected="true" aria-controls="stPanelGeneral" data-tab="general">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      <span>Général</span>
+    </button>
+    <button type="button" class="st-tab" role="tab" aria-selected="false" aria-controls="stPanelTags" data-tab="tags">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>
+      <span>Tags</span>
+    </button>
+    <button type="button" class="st-tab" role="tab" aria-selected="false" aria-controls="stPanelSecurity" data-tab="security">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3.3v5.4c0 4.5-3.1 7.7-7.5 9.3-4.4-1.6-7.5-4.8-7.5-9.3V6.3L12 3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Sécurité</span>
+    </button>
+    <button type="button" class="st-tab" role="tab" aria-selected="false" aria-controls="stPanelAlerts" data-tab="alerts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Rappels</span>
+    </button>
+    <button type="button" class="st-tab" role="tab" aria-selected="false" aria-controls="stPanelData" data-tab="data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6.5c0 1.66 3.58 3 8 3s8-1.34 8-3V5.5"/><path d="M4 12v6.5c0 1.66 3.58 3 8 3s8-1.34 8-3V12"/></svg>
+      <span>Données</span>
+    </button>
   </div>
-  <div class="setting-item"><div><div class="setting-label">Rappel de début de mois</div><div class="setting-desc">Pense à gérer la paie et les charges à échéance</div></div><div style="display:flex;align-items:center;gap:10px;"><select class="remind-day" id="remindDay" aria-label="Jour du rappel"></select><div class="switch" id="remindToggle" role="switch" aria-checked="true" tabindex="0"></div></div></div>
-  <div class="setting-item" style="display:block;">
-    <div class="setting-label" style="margin-bottom:10px;">Exporter / Importer</div>
-    <div class="export-row" style="margin-bottom:10px;"><button class="export-btn" id="openStatement" style="background:var(--forest-500);color:#fff;border:none;">Relevé PDF / CSV</button></div>
-    <div class="export-row"><button class="export-btn" id="exportCsv">Exporter CSV</button><button class="export-btn" id="exportJson">Exporter JSON</button></div>
-    <div class="setting-item" style="display:block;"><button class="export-btn" id="aboutBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;">ℹ️ À propos de Tirelire</button></div>
-    <div class="export-row" style="margin-top:10px;"><button class="export-btn" id="importJson">Importer JSON</button><button class="export-btn danger" id="resetAll">Tout effacer</button></div>
-    <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+
+  <div class="st-body">
+    <!-- ONGLET : GÉNÉRAL -->
+    <div class="st-panel active" id="stPanelGeneral" role="tabpanel" data-panel="general">
+      <div class="st-sec">Apparence et accueil</div>
+      <div class="st-card">
+        <div class="setting-item st-stack">
+          <div class="st-lead">
+            <span class="st-ico c-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Thème d'affichage</div>
+              <div class="setting-desc">Choisissez entre clair, sombre ou automatique</div>
+            </div>
+          </div>
+          <div class="segmented" id="themeSeg">
+            <button type="button" data-mode="light"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg><span>Clair</span></button>
+            <button type="button" data-mode="dark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8z"/></svg><span>Sombre</span></button>
+            <button type="button" data-mode="auto"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Auto</span></button>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="1.8"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Widgets d'accueil</div>
+              <div class="setting-desc">Statistiques, ajout rapide, défis et citations</div>
+            </div>
+          </div>
+          <div class="switch" id="wgToggle" role="switch" aria-checked="true" tabindex="0"></div>
+        </div>
+      </div>
+
+      <div class="st-sec">Application</div>
+      <div class="st-card">
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M5 17v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Installer l'application</div>
+              <div class="setting-desc" id="installDesc">Plein écran et utilisation hors ligne</div>
+            </div>
+          </div>
+          <button type="button" class="export-btn st-action" id="installBtn">Installer</button>
+        </div>
+        <div class="setting-item" style="padding:0;">
+          <button type="button" class="st-rowbtn" id="aboutBtn">
+            <span class="st-ico c-slate" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".8" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="st-txt">
+              <span class="setting-label" style="display:block;">À propos de Tirelire</span>
+              <span class="setting-desc" style="display:block;">Version, nouveautés et informations</span>
+            </span>
+            <svg class="st-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONGLET : TAGS -->
+    <div class="st-panel" id="stPanelTags" role="tabpanel" data-panel="tags">
+      <div class="st-sec">Organisation des projets</div>
+      <div class="st-card">
+        <div class="setting-item st-stack">
+          <div class="st-lead" style="margin-bottom:12px;">
+            <span class="st-ico c-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Mes tags</div>
+              <div class="setting-desc">Classez vos projets par type, avec icône et couleur</div>
+            </div>
+          </div>
+          <div id="tagsSettingsList"></div>
+          <button type="button" class="export-btn st-btn-ic st-btn-pri" id="addTagBtn" style="margin-top:12px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nouveau tag</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ONGLET : SÉCURITÉ -->
+    <div class="st-panel" id="stPanelSecurity" role="tabpanel" data-panel="security">
+      <div class="st-sec">Verrouillage de l'application</div>
+      <div class="st-card">
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Code PIN</div>
+              <div class="setting-desc">Protéger l'accès par un code à 4 chiffres</div>
+            </div>
+          </div>
+          <div class="switch" id="pinToggle" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+        <div class="setting-item" id="pinChangeItem" style="display:none">
+          <div class="st-lead">
+            <span class="st-ico c-slate" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Modifier le code PIN</div>
+              <div class="setting-desc">Choisir un nouveau code à 4 chiffres</div>
+            </div>
+          </div>
+          <button type="button" class="export-btn st-action" id="changePinBtn">Changer</button>
+        </div>
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 11.5a5.5 5.5 0 0 1 11 0v1.5c0 2.8-.6 5-1.8 6.8"/><path d="M9.2 12a2.8 2.8 0 0 1 5.6 0v2.2c0 2.1-.5 3.9-1.4 5.3"/><path d="M12 12.2v3.3c0 1.4-.3 2.7-.9 3.8"/><path d="M4.2 14.5c.2 1.8.6 3.2 1.2 4.5"/><path d="M19.8 13.5c0 2.1-.3 3.9-.9 5.5"/><path d="M4.5 9.2A8 8 0 0 1 19.5 9.2"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Déverrouillage biométrique</div>
+              <div class="setting-desc" id="bioDesc">Utiliser l'empreinte digitale</div>
+            </div>
+          </div>
+          <div class="switch" id="bioToggle" role="switch" aria-checked="false" tabindex="0"></div>
+        </div>
+      </div>
+      <p class="st-note">Votre code PIN et votre empreinte restent strictement locaux sur cet appareil et ne sont jamais envoyés en ligne.</p>
+    </div>
+
+    <!-- ONGLET : RAPPELS -->
+    <div class="st-panel" id="stPanelAlerts" role="tabpanel" data-panel="alerts">
+      <div class="st-sec">Notifications et échéances</div>
+      <div class="st-card">
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Notifications</div>
+              <div class="setting-desc" id="notifDesc">Recevoir les rappels d'épargne</div>
+            </div>
+          </div>
+          <button type="button" class="export-btn st-action" id="notifBtn">Activer</button>
+        </div>
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Rappel de début de mois</div>
+              <div class="setting-desc">Pense à gérer la paie et les charges à échéance</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex:none;">
+            <select class="remind-day" id="remindDay" aria-label="Jour du rappel"></select>
+            <div class="switch" id="remindToggle" role="switch" aria-checked="true" tabindex="0"></div>
+          </div>
+        </div>
+      </div>
+      <p class="st-note">Choisissez le jour du mois où vous souhaitez être invité à enregistrer votre paie et vérifier vos charges fixes.</p>
+    </div>
+
+    <!-- ONGLET : DONNÉES -->
+    <div class="st-panel" id="stPanelData" role="tabpanel" data-panel="data">
+      <div class="st-card" style="display:none;align-items:flex-start;gap:12px;" id="cloudItem">
+        <span class="st-ico c-blue" aria-hidden="true" style="margin-top:2px;">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 19h11a4 4 0 0 0 .8-7.92A6 6 0 0 0 6.8 9.2 4.5 4.5 0 0 0 6.5 19z"/></svg>
+        </span>
+        <div style="flex:1;min-width:0;">
+          <div class="setting-label">Compte &amp; synchronisation</div>
+          <div class="setting-desc" id="cloudDesc"></div>
+          <div class="cloud-st" id="cloudSt"></div>
+          <div class="export-row" id="cloudBtns" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="st-sec">Rapports et sauvegardes</div>
+      <div class="st-card">
+        <div class="setting-item st-stack">
+          <div class="st-lead" style="margin-bottom:12px;">
+            <span class="st-ico c-green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h4"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Relevés financiers</div>
+              <div class="setting-desc">Générer un rapport PDF illustré ou un tableau CSV</div>
+            </div>
+          </div>
+          <button type="button" class="export-btn st-btn-ic st-btn-pri" id="openStatement">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M12 11v6m0 0l-2.5-2.5M12 17l2.5-2.5"/></svg>
+            <span>Relevé PDF / CSV</span>
+          </button>
+        </div>
+        <div class="setting-item st-stack">
+          <div class="setting-label" style="margin-bottom:8px;">Exporter ou restaurer</div>
+          <div class="export-row" style="margin-top:0;">
+            <button type="button" class="export-btn st-btn-ic" id="exportCsv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+              <span>CSV</span>
+            </button>
+            <button type="button" class="export-btn st-btn-ic" id="exportJson">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>
+              <span>JSON</span>
+            </button>
+          </div>
+          <button type="button" class="export-btn st-btn-ic" id="importJson" style="margin-top:10px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0l-4 4m4-4l4 4"/><path d="M4 17v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></svg>
+            <span>Importer une sauvegarde JSON</span>
+          </button>
+          <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+        </div>
+      </div>
+
+      <div class="st-sec">Zone sensible</div>
+      <div class="st-card">
+        <div class="setting-item">
+          <div class="st-lead">
+            <span class="st-ico c-red" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 4v2"/><path d="M19 6l-1 13.5a2 2 0 0 1-2 1.85H8a2 2 0 0 1-2-1.85L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Tout effacer</div>
+              <div class="setting-desc">Action irréversible sur cet appareil</div>
+            </div>
+          </div>
+          <button type="button" class="export-btn danger st-action" id="resetAll">Effacer</button>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3555,7 +3924,7 @@ function renderWidgets(){
   document.getElementById('wgEvo').innerHTML=
    '<div class="wg-lbl">📈 Épargne des 6 derniers mois</div>'+
    '<div class="wg-big" style="margin-top:8px;font-size:22px">'+fmt(tot6)+'<small>FCFA au total</small></div>'+
-   '<div class="wg-bars" aria-label="Épargne par mois">'+bars.map(b=>'<i class="'+(b.cur?'cur':'')+'" style="height:'+Math.max(4,Math.round(b.v/mx*92))+'px">'+(b.v>0?'<u>'+kfmt(b.v)+'</u>':'')+'<em>'+esc(b.l)+'</em></i>').join('')+'</div>';
+   '<div class="wg-bars" aria-label="Épargne par mois">'+bars.map(b=>'<i class="'+(b.cur?'cur':'')+'" style="height:'+(b.v>0?Math.max(8,Math.round(b.v/mx*100)):6)+'%">'+(b.v>0?'<u>'+kfmt(b.v)+'</u>':'')+'<em>'+esc(b.l)+'</em></i>').join('')+'</div>';
   // — Caisse
   const cm=cashMonthStats();
   document.getElementById('wgCash').innerHTML=
@@ -4757,19 +5126,147 @@ function statCSV(){
   showToast('Relevé CSV exporté');
 }
 function statHTML(){
-  const d=statData(statPeriod),owner=(state.settings.userName||'');
-  const tr=d.rows.map(r=>'<tr><td>'+r.date.toLocaleDateString('fr-FR')+'</td><td>'+esc(r.scope)+'</td><td>'+esc(r.type)+'</td><td class="n">'+fmt(r.amount)+'</td><td>'+esc(r.note)+'</td></tr>').join('')||'<tr><td colspan="5" style="text-align:center;color:#777">Aucune opération sur cette période.</td></tr>';
-  const proj=state.projects.map(p=>'<tr><td>'+esc(p.name)+'</td><td class="n">'+fmt(balance(p))+'</td><td class="n">'+(p.target?fmt(p.target):'—')+'</td></tr>').join('');
-  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Relevé Tirelire</title><style>'
-   +'body{font:13px/1.45 -apple-system,Segoe UI,Roboto,sans-serif;color:#14231b;margin:28px;}h1{font-size:22px;margin:0;color:#123B27}h2{font-size:14px;margin:22px 0 6px;color:#123B27;border-bottom:2px solid #2E7D52;padding-bottom:3px}'
-   +'.sub{color:#555;margin:2px 0 14px}.kpi{display:flex;gap:10px;flex-wrap:wrap}.kpi div{flex:1;min-width:120px;border:1px solid #cfe3d6;border-radius:10px;padding:8px 10px}.kpi b{display:block;font-size:15px}'
-   +'table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:5px 6px;border-bottom:1px solid #e3e8e5;text-align:left;font-size:12px}th{background:#eef6f0}.n{text-align:right;white-space:nowrap}'
-   +'.foot{margin-top:24px;color:#777;font-size:11px}@media print{body{margin:14mm}}</style></head><body>'
-   +'<h1>Tirelire — Relevé</h1><div class="sub">'+esc(d.r.label)+(owner?' · '+esc(owner):'')+' · édité le '+new Date().toLocaleDateString('fr-FR')+'</div>'
-   +'<div class="kpi"><div>Entrées<b>'+money(d.entrees)+'</b></div><div>Charges payées<b>'+money(d.charges)+'</b></div><div>Dépenses<b>'+money(d.depenses)+'</b></div><div>Épargné<b>'+money(d.depots)+'</b></div><div>Caisse actuelle<b>'+money(cashBalance())+'</b></div></div>'
-   +'<h2>Opérations</h2><table><thead><tr><th>Date</th><th>Compte</th><th>Type</th><th class="n">Montant</th><th>Note</th></tr></thead><tbody>'+tr+'</tbody></table>'
-   +(proj?'<h2>Situation des projets</h2><table><thead><tr><th>Projet</th><th class="n">Épargné</th><th class="n">Objectif</th></tr></thead><tbody>'+proj+'</tbody></table>':'')
-   +'<div class="foot">Document généré par Tirelire v'+APP_VERSION+' — montants en FCFA.</div></body></html>';
+  const d=statData(statPeriod);
+  const owner=(state.settings.userName||'');
+  const today=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const ref='TL-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+statPeriod.toUpperCase();
+  const cash=cashBalance();
+  const savedTotal=totalSaved();
+  const netOps=d.rows.reduce((a,r)=>a+(Number(r.amount)||0),0);
+
+  // Barre de répartition des flux (entrées / épargne / charges / dépenses)
+  const fIn=Math.max(0,d.entrees),fDep=Math.max(0,d.depots),fChg=Math.max(0,d.charges),fExp=Math.max(0,d.depenses);
+  const fSum=Math.max(1,fIn+fDep+fChg+fExp);
+  const fp=v=>Math.round(v/fSum*100);
+  const flowBar='<div class="flow-wrap">'
+   +'<div class="flow-title">Répartition des flux sur la période</div>'
+   +'<div class="flow-bar">'
+   +(fIn>0?'<span style="width:'+(fIn/fSum*100).toFixed(1)+'%;background:#059669"></span>':'')
+   +(fDep>0?'<span style="width:'+(fDep/fSum*100).toFixed(1)+'%;background:#123B27"></span>':'')
+   +(fChg>0?'<span style="width:'+(fChg/fSum*100).toFixed(1)+'%;background:#D97706"></span>':'')
+   +(fExp>0?'<span style="width:'+(fExp/fSum*100).toFixed(1)+'%;background:#DC2626"></span>':'')
+   +'</div>'
+   +'<div class="flow-leg">'
+   +'<span><i style="background:#059669"></i>Entrées <b>'+fp(fIn)+'%</b></span>'
+   +'<span><i style="background:#123B27"></i>Épargne <b>'+fp(fDep)+'%</b></span>'
+   +'<span><i style="background:#D97706"></i>Charges <b>'+fp(fChg)+'%</b></span>'
+   +'<span><i style="background:#DC2626"></i>Dépenses <b>'+fp(fExp)+'%</b></span>'
+   +'</div></div>';
+
+  // Badge couleur par type d'opération
+  const badgeFor=t=>{
+    if(/Dépôt/i.test(t))return 'b-dep';
+    if(/Entrée/i.test(t))return 'b-in';
+    if(/Charge/i.test(t))return 'b-chg';
+    if(/Réalisation/i.test(t))return 'b-done';
+    if(/Transfert/i.test(t))return 'b-trf';
+    return 'b-out';
+  };
+
+  // Lignes d'opérations
+  const tr=d.rows.map(r=>{
+    const amt=Number(r.amount)||0;
+    const cls=amt>0?'pos':(amt<0?'neg':'');
+    const sign=amt>0?'+':'';
+    return '<tr>'
+     +'<td class="dt">'+r.date.toLocaleDateString('fr-FR')+'</td>'
+     +'<td class="sc">'+esc(r.scope)+'</td>'
+     +'<td><span class="bdg '+badgeFor(r.type)+'">'+esc(r.type)+'</span></td>'
+     +'<td class="nt">'+esc(r.note||'—')+'</td>'
+     +'<td class="n '+cls+'">'+sign+fmt(amt)+' F</td>'
+     +'</tr>';
+  }).join('')||'<tr><td colspan="5" class="empty">Aucune opération enregistrée sur cette période.</td></tr>';
+
+  // Lignes de projets avec vraie barre de progression (p.goal corrigé !)
+  const proj=state.projects.map(p=>{
+    const bal=balance(p);
+    const goal=Number(p.goal)||0;
+    const pct=goal>0?Math.min(100,Math.max(0,Math.round(bal/goal*100))):0;
+    const rem=goal>0?Math.max(0,goal-bal):0;
+    const col=p.color||'#2E7D52';
+    const stBadge=p.realized?'<span class="bdg b-done">Réalisé</span>':'<span class="bdg b-dep">En cours</span>';
+    return '<tr>'
+     +'<td class="sc"><span class="pdot" style="background:'+col+'"></span>'+esc(p.name)+' '+stBadge+'</td>'
+     +'<td class="pgcell">'+(goal>0?'<div class="pbar"><i style="width:'+pct+'%;background:'+col+'"></i></div><span class="ppct">'+pct+'%</span>':'<span class="muted">Libre</span>')+'</td>'
+     +'<td class="n">'+fmt(bal)+' F</td>'
+     +'<td class="n">'+(goal>0?fmt(goal)+' F':'—')+'</td>'
+     +'<td class="n muted">'+(goal>0?(rem>0?fmt(rem)+' F':'Atteint ✓'):'—')+'</td>'
+     +'</tr>';
+  }).join('');
+
+  const pigSvg='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#BDE9CD" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.5A8.5 8.5 0 0 0 12 4H8a5 5 0 0 0-5 5v3.5A5 5 0 0 0 8 17.5h1v2a1.5 1.5 0 0 0 1.5 1.5h1A1.5 1.5 0 0 0 13 19.5v-2h3v2A1.5 1.5 0 0 0 17.5 21h1A1.5 1.5 0 0 0 20 19.5V16a8.4 8.4 0 0 0 .5-3.5Z"/><circle cx="16" cy="11" r="1.2" fill="#BDE9CD" stroke="none"/></svg>';
+
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Relevé Tirelire — '+esc(d.r.label)+'</title><style>'
+   +'*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}'
+   +'@page{size:A4;margin:11mm;}'
+   +'body{font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#14241B;background:#F4F7F4;margin:0;padding:18px;}'
+   +'.page{max-width:780px;margin:0 auto;background:#FFFFFF;border-radius:18px;overflow:hidden;box-shadow:0 12px 36px -16px rgba(14,42,28,.22);border:1px solid #DCE8E0;}'
+   +'.hero{background:linear-gradient(135deg,#0C2418 0%,#123B27 52%,#2E7D52 100%);color:#FFFFFF;padding:24px 26px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative;}'
+   +'.brand{display:flex;align-items:center;gap:12px;}'
+   +'.logo{width:46px;height:46px;border-radius:14px;background:rgba(189,233,205,.15);border:1px solid rgba(189,233,205,.35);display:grid;place-items:center;flex:none;}'
+   +'.hero h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.4px;color:#FFFFFF;}'
+   +'.hero .tag{font-size:11px;color:#BDE9CD;margin-top:2px;font-weight:600;letter-spacing:.2px;}'
+   +'.hmeta{text-align:right;}'
+   +'.period-pill{display:inline-block;background:rgba(189,233,205,.2);border:1px solid rgba(189,233,205,.4);color:#EBFBF1;font-weight:700;font-size:11.5px;padding:4px 12px;border-radius:99px;text-transform:capitalize;}'
+   +'.hdate{font-size:10.5px;color:rgba(255,255,255,.78);margin-top:6px;}'
+   +'.href{font-size:9.5px;color:#BDE9CD;font-weight:700;margin-top:2px;letter-spacing:.5px;}'
+   +'.content{padding:20px 26px 24px;}'
+   +'.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:16px;}'
+   +'.kpi{border-radius:12px;padding:10px 11px;border:1px solid #E4EDE7;background:#F8FBF9;border-top:3.5px solid #2E7D52;}'
+   +'.kpi small{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:#5B7466;font-weight:700;}'
+   +'.kpi b{display:block;font-size:13.5px;margin-top:4px;color:#14241B;font-weight:800;letter-spacing:-.2px;}'
+   +'.kpi.k-in{border-top-color:#059669;background:#ECFDF5;}.kpi.k-in b{color:#047857;}'
+   +'.kpi.k-sav{border-top-color:#123B27;background:#EDF6F1;}.kpi.k-sav b{color:#123B27;}'
+   +'.kpi.k-chg{border-top-color:#D97706;background:#FFFBEB;}.kpi.k-chg b{color:#B45309;}'
+   +'.kpi.k-exp{border-top-color:#DC2626;background:#FEF2F2;}.kpi.k-exp b{color:#B91C1C;}'
+   +'.kpi.k-csh{border-top-color:#0E7490;background:#ECFEFF;}.kpi.k-csh b{color:#0E7490;}'
+   +'.flow-wrap{background:#F8FBF9;border:1px solid #E4EDE7;border-radius:12px;padding:11px 14px;margin-bottom:18px;}'
+   +'.flow-title{font-size:10.5px;font-weight:700;color:#123B27;margin-bottom:7px;text-transform:uppercase;letter-spacing:.4px;}'
+   +'.flow-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#E4EDE7;gap:2px;}'
+   +'.flow-bar span{display:block;height:100%;}'
+   +'.flow-leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10.5px;color:#476052;}'
+   +'.flow-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px;}'
+   +'.sec-h{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #123B27;}'
+   +'.sec-h h2{font-size:13px;margin:0;color:#123B27;text-transform:uppercase;letter-spacing:.5px;font-weight:800;}'
+   +'.sec-h span{font-size:10.5px;color:#5B7466;font-weight:700;}'
+   +'table{width:100%;border-collapse:collapse;font-size:11px;}'
+   +'th{background:#EDF6F1;color:#123B27;text-align:left;padding:7px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.35px;border-bottom:1.5px solid #CBE0D2;font-weight:800;}'
+   +'td{padding:7px 8px;border-bottom:1px solid #EDF2EE;vertical-align:middle;}'
+   +'tbody tr:nth-child(even){background:#FAFCFB;}'
+   +'.n{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;}'
+   +'.pos{color:#047857;}.neg{color:#B91C1C;}.muted{color:#6B8074;}'
+   +'.dt{white-space:nowrap;color:#476052;font-weight:600;}.sc{font-weight:700;color:#14241B;}.nt{color:#5B7466;max-width:210px;}'
+   +'.empty{text-align:center;color:#6B8074;padding:18px!important;font-style:italic;}'
+   +'.bdg{display:inline-block;padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:700;white-space:nowrap;}'
+   +'.b-dep{background:#E6F4EC;color:#166534;}.b-in{background:#CCFBF1;color:#0F766E;}.b-chg{background:#FEF3C7;color:#B45309;}'
+   +'.b-out{background:#FEE2E2;color:#B91C1C;}.b-trf{background:#DBEAFE;color:#1D4ED8;}.b-done{background:#FEF9C3;color:#854D0E;}'
+   +'.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;}'
+   +'.pgcell{min-width:125px;}.pbar{display:inline-block;width:78px;height:7px;background:#E4EDE7;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:6px;}'
+   +'.pbar i{display:block;height:100%;border-radius:99px;}.ppct{font-size:10px;font-weight:800;color:#123B27;}'
+   +'.totrow td{background:#EDF6F1!important;border-top:2px solid #123B27;border-bottom:none;font-weight:800;padding:8px;color:#123B27;}'
+   +'.foot{background:#F8FBF9;border-top:1px solid #DCE8E0;padding:12px 26px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#5B7466;}'
+   +'.foot b{color:#123B27;}'
+   +'@media print{body{background:#FFFFFF;padding:0;}.page{border:none;border-radius:0;box-shadow:none;max-width:none;}tr{page-break-inside:avoid;}.hero,.flow-wrap,.kpis{page-break-inside:avoid;}}'
+   +'</style></head><body><div class="page">'
+   +'<div class="hero"><div class="brand"><div class="logo">'+pigSvg+'</div><div><h1>Tirelire · Relevé Financier</h1><div class="tag">'+(owner?'Titulaire : '+esc(owner)+' · ':'')+'Vos projets, un FCFA à la fois</div></div></div>'
+   +'<div class="hmeta"><div class="period-pill">'+esc(d.r.label)+'</div><div class="hdate">Édité le '+esc(today)+'</div><div class="href">RÉF. '+esc(ref)+'</div></div></div>'
+   +'<div class="content">'
+   +'<div class="kpis">'
+   +'<div class="kpi k-in"><small>Entrées</small><b>'+money(d.entrees)+'</b></div>'
+   +'<div class="kpi k-sav"><small>Épargné période</small><b>'+money(d.depots)+'</b></div>'
+   +'<div class="kpi k-chg"><small>Charges payées</small><b>'+money(d.charges)+'</b></div>'
+   +'<div class="kpi k-exp"><small>Dépenses</small><b>'+money(d.depenses)+'</b></div>'
+   +'<div class="kpi k-csh"><small>Caisse actuelle</small><b>'+money(cash)+'</b></div>'
+   +'</div>'
+   +flowBar
+   +(proj?'<div class="sec-h"><h2>Situation des projets</h2><span>Total épargné : '+money(savedTotal)+'</span></div><table><thead><tr><th>Projet</th><th>Progression</th><th class="n">Épargné</th><th class="n">Objectif</th><th class="n">Reste</th></tr></thead><tbody>'+proj+'</tbody></table>':'')
+   +'<div class="sec-h"><h2>Historique des opérations</h2><span>'+d.rows.length+' opération'+(d.rows.length>1?'s':'')+'</span></div>'
+   +'<table><thead><tr><th>Date</th><th>Compte</th><th>Type</th><th>Note</th><th class="n">Montant</th></tr></thead><tbody>'+tr+'</tbody>'
+   +(d.rows.length?'<tfoot><tr class="totrow"><td colspan="4">Solde net des opérations affichées</td><td class="n '+(netOps>=0?'pos':'neg')+'">'+(netOps>0?'+':'')+fmt(netOps)+' F</td></tr></tfoot>':'')
+   +'</table>'
+   +'</div>'
+   +'<div class="foot"><span><b>Tirelire</b> v'+APP_VERSION+' · Rapport généré localement (montants en FCFA)</span><span>Document personnel &amp; confidentiel</span></div>'
+   +'</div></bo'+'dy></ht'+'ml>';
 }
 function statPdf(){
   const old=document.getElementById('printFrame');if(old)old.remove();
@@ -5266,13 +5763,33 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   document.getElementById('modalWrap').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal(null);});
 
+  function setSettingsTab(name){
+    const tabs=[...document.querySelectorAll('#settingsTabs .st-tab')];
+    const panels=[...document.querySelectorAll('#settingsSheet .st-panel')];
+    if(!tabs.length)return;
+    const target=tabs.some(t=>t.dataset.tab===name)?name:tabs[0].dataset.tab;
+    tabs.forEach(t=>{const on=t.dataset.tab===target;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+    panels.forEach(p=>{p.classList.toggle('active',p.dataset.panel===target);});
+    const body=document.querySelector('#settingsSheet .st-body');if(body)body.scrollTop=0;
+  }
+  const stTabsEl=document.getElementById('settingsTabs');
+  if(stTabsEl){
+    stTabsEl.addEventListener('click',e=>{const b=e.target.closest('.st-tab');if(!b)return;buzz(8);setSettingsTab(b.dataset.tab);});
+    stTabsEl.addEventListener('keydown',e=>{
+      const tabs=[...stTabsEl.querySelectorAll('.st-tab')];
+      const idx=tabs.indexOf(document.activeElement);if(idx<0)return;
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=tabs[(idx+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();setSettingsTab(next.dataset.tab);}
+    });
+  }
+  const stCloseEl=document.getElementById('settingsClose');
+  if(stCloseEl)stCloseEl.addEventListener('click',()=>closeSheet('settingsSheet'));
   document.getElementById('settingsBtn').addEventListener('click',()=>{
     document.getElementById('pinToggle').classList.toggle('on',state.settings.pinEnabled);
     document.getElementById('pinToggle').setAttribute('aria-checked',state.settings.pinEnabled?'true':'false');
     document.getElementById('pinChangeItem').style.display=state.settings.pinEnabled?'flex':'none';
     document.getElementById('bioToggle').classList.toggle('on',!!state.settings.biometricCredId);
     document.getElementById('bioToggle').setAttribute('aria-checked',state.settings.biometricCredId?'true':'false');
-    updateNotifUI();applyTheme();updateBioDesc();renderTagsSettings();openSheet('settingsSheet');
+    updateNotifUI();applyTheme();updateBioDesc();renderTagsSettings();if(typeof renderCloudSettings==='function')renderCloudSettings();openSheet('settingsSheet');
   });
   document.getElementById('themeSeg').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;state.settings.theme=btn.dataset.mode;save();applyTheme();});
   document.getElementById('pinToggle').addEventListener('click',async()=>{
