@@ -1,7 +1,7 @@
 name: Construire l'APK Android
 
 # Construit automatiquement l'APK installable Tirelire à chaque push vers main/master,
-# à chaque étiquette de version (ex. v4.5), ou manuellement depuis l'onglet Actions.
+# à chaque étiquette de version (ex. v4.6), ou manuellement depuis l'onglet Actions.
 on:
   push:
     branches:
@@ -31,7 +31,7 @@ jobs:
       - name: Lire la version de l'application
         id: meta
         run: |
-          APP_VER=$(python3 -c "import re,pathlib; t=pathlib.Path('../index.html').read_text(encoding='utf-8'); m=re.search(r\"const\s+APP_VERSION\s*=\s*['\\\"]([^'\\\"]+)['\\\"]\", t); print(m.group(1) if m else '4.5')")
+          APP_VER=$(python3 -c "import re,pathlib; t=pathlib.Path('../index.html').read_text(encoding='utf-8'); m=re.search(r\"const\s+APP_VERSION\s*=\s*['\\\"]([^'\\\"]+)['\\\"]\", t); print(m.group(1) if m else '4.6')")
           echo "version=$APP_VER" >> "$GITHUB_OUTPUT"
           echo "Version détectée : $APP_VER"
 

@@ -69,7 +69,7 @@ def read_app_version():
         m = re.search(r"const\s+APP_VERSION\s*=\s*['\"]([^'\"]+)['\"]", idx.read_text(encoding="utf-8"))
         if m:
             return m.group(1)
-    return "4.5"
+    return "4.6"
 
 
 def write_shortcuts_and_strings():

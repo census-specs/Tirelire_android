@@ -925,6 +925,7 @@ body.has-shared .hub-btn{min-height:76px;}
 .remind-day{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;}
 /* Accueil en une seule vue sans défilement + widgets compacts et entiers */
 body.view-home{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;}
+body.view-home.wg-kb{height:var(--home-h,100lvh);min-height:var(--home-h,100lvh);max-height:none;overflow:hidden;}
 body.view-home .app-header{flex:none;position:relative;z-index:1;padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:32px;border-radius:0 0 24px 24px;}
 body.view-home .hub{flex:1 1 auto;min-height:0;height:auto;width:100%;max-width:560px;margin:0 auto;padding:0 14px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:visible;}
 body.view-home .sr-pill{flex:none;position:relative;z-index:5;height:42px;margin:-21px 0 8px;padding:0 14px;border-radius:14px;font-size:13.5px;}
@@ -1568,6 +1569,25 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
           </div>
           <div class="switch" id="bioToggle" role="switch" aria-checked="false" tabindex="0"></div>
         </div>
+        <div class="setting-item" id="lockDelayItem" style="display:none">
+          <div class="st-lead">
+            <span class="st-ico c-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div class="st-txt">
+              <div class="setting-label">Délai avant verrouillage</div>
+              <div class="setting-desc" id="lockDelayDesc">Verrouille dès que vous quittez l'app</div>
+            </div>
+          </div>
+          <select class="remind-day" id="lockDelaySel" aria-label="Délai avant verrouillage">
+            <option value="0">Immédiat</option>
+            <option value="30">30 sec</option>
+            <option value="60">1 min</option>
+            <option value="300">5 min</option>
+            <option value="900">15 min</option>
+            <option value="-1">Au démarrage</option>
+          </select>
+        </div>
       </div>
       <p class="st-note">Votre code PIN et votre empreinte restent strictement locaux sur cet appareil et ne sont jamais envoyés en ligne.</p>
     </div>
@@ -1906,7 +1926,7 @@ function iconSvg(k,s){const b=ICONS[k]||ICONS.bag;return '<svg viewBox="0 0 24 2
 
 const STORAGE_KEY='tirelire.v2';
 const nf=new Intl.NumberFormat('fr-FR');
-let state={projects:[],charges:[],payrolls:[],cash:[],tags:[],settings:{theme:'auto',onboardingDone:false,pinEnabled:false,pin:null,pinHashed:false,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0}};
+let state={projects:[],charges:[],payrolls:[],cash:[],tags:[],settings:{theme:'auto',onboardingDone:false,pinEnabled:false,pin:null,pinHashed:false,lockDelay:0,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0}};
 let currentProjectId=null,pendingMode='in',selectedIcon='bag',selectedColor='#2E7D52',selectedPalette=0,pendingContributorId=null,pendingTxId=null,projectEditMode=false,existingChallenge=null,pinBuffer='';
 let obSlideIdx=0,obScrollPending=false,editingChargeId=null,chargeIcon='card',chargeCategoryId='logement';
 let homeTab='active';
@@ -1965,7 +1985,7 @@ function load(){
       state.payrolls=Array.isArray(parsed.payrolls)?parsed.payrolls:[];
       state.cash=Array.isArray(parsed.cash)?parsed.cash.map(normalizeCash):[];
       state.tags=Array.isArray(parsed.tags)?parsed.tags.map(normalizeTag):[];
-      state.settings=Object.assign({theme:'auto',onboardingDone:false,pinEnabled:false,pin:null,pinHashed:false,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0},parsed.settings||{});
+      state.settings=Object.assign({theme:'auto',onboardingDone:false,pinEnabled:false,pin:null,pinHashed:false,lockDelay:0,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0},parsed.settings||{});
     }
   }}catch(e){}
   fixTags();
@@ -2642,6 +2662,8 @@ async function confirmPinSheet(){
   document.getElementById('pinToggle').classList.add('on');
   document.getElementById('pinToggle').setAttribute('aria-checked','true');
   document.getElementById('pinChangeItem').style.display='flex';
+  if(typeof syncLockDelayUI==='function')syncLockDelayUI();
+  if(typeof resetIdleLock==='function')resetIdleLock();
   document.getElementById('backdrop').classList.remove('open');
 }
 
@@ -2868,7 +2890,74 @@ function showLock(){
   pinBuffer='';renderPinDots();
   lock.classList.add('show');
 }
-function hideLock(){const l=document.getElementById('lock');if(l)l.classList.remove('show');replayTagAnim();}
+let tirelireBgAt=0,tirelireIdleTimer=null;
+window.__tirelireIgnoreLockUntil=0;
+function getLockDelay(){
+  const raw=state.settings&&state.settings.lockDelay;
+  const n=(raw===undefined||raw===null||raw==='')?0:Number(raw);
+  return [-1,0,30,60,300,900].includes(n)?n:0;
+}
+function syncLockDelayUI(){
+  const item=document.getElementById('lockDelayItem');
+  const sel=document.getElementById('lockDelaySel');
+  const desc=document.getElementById('lockDelayDesc');
+  const on=!!(state.settings&&state.settings.pinEnabled&&state.settings.pin);
+  if(item)item.style.display=on?'flex':'none';
+  const d=getLockDelay();
+  if(sel)sel.value=String(d);
+  if(desc){
+    const map={
+      '-1':"Seulement à l'ouverture de l'application",
+      '0':"Verrouille dès que vous quittez l'app",
+      '30':"Verrouille après 30 secondes d'absence ou d'inactivité",
+      '60':"Verrouille après 1 minute d'absence ou d'inactivité",
+      '300':"Verrouille après 5 minutes d'absence ou d'inactivité",
+      '900':"Verrouille après 15 minutes d'absence ou d'inactivité"
+    };
+    desc.textContent=map[String(d)]||map['0'];
+  }
+}
+function canAutoLockNow(){
+  if(!state.settings||!state.settings.pinEnabled||!state.settings.pin)return false;
+  if(Date.now()<(window.__tirelireIgnoreLockUntil||0))return false;
+  const lock=document.getElementById('lock');if(lock&&lock.classList.contains('show'))return false;
+  const splash=document.getElementById('splash');if(splash&&splash.classList.contains('show'))return false;
+  const ob=document.getElementById('onboarding');if(ob&&ob.classList.contains('show'))return false;
+  return true;
+}
+function resetIdleLock(){
+  clearTimeout(tirelireIdleTimer);
+  const d=getLockDelay();
+  if(d<=0||!state.settings||!state.settings.pinEnabled||!state.settings.pin)return;
+  tirelireIdleTimer=setTimeout(()=>{
+    if(!document.hidden&&canAutoLockNow())showLock();
+  },d*1000);
+}
+window.tirelireSuppressLock=function(ms){
+  window.__tirelireIgnoreLockUntil=Math.max(window.__tirelireIgnoreLockUntil||0,Date.now()+(ms||2500));
+};
+window.tirelireMarkBg=function(){
+  if(canAutoLockNow())tirelireBgAt=Date.now();
+};
+window.tirelireCheckRelock=function(){
+  if(!tirelireBgAt){resetIdleLock();return;}
+  const elapsed=Date.now()-tirelireBgAt;
+  tirelireBgAt=0;
+  const d=getLockDelay();
+  if(d>=0&&elapsed>=d*1000&&canAutoLockNow()){
+    showLock();
+    return;
+  }
+  resetIdleLock();
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)window.tirelireMarkBg();
+  else window.tirelireCheckRelock();
+});
+['pointerdown','touchstart','keydown'].forEach(ev=>{
+  document.addEventListener(ev,()=>{if(!document.hidden)resetIdleLock();},{passive:true});
+});
+function hideLock(){const l=document.getElementById('lock');if(l)l.classList.remove('show');tirelireBgAt=0;resetIdleLock();replayTagAnim();}
 function showApp(){
   animateTotalCounter();
   maybeShowWhatsNew();
@@ -3040,7 +3129,7 @@ function importJSON(file){
     try{const data=JSON.parse(e.target.result);if(!data||!Array.isArray(data.projects))throw new Error('bad');
       const r=await askModal({title:'Importer les données',msg:'Remplacer toutes les données actuelles par le contenu du fichier ?',okLabel:'Remplacer',okTone:'danger'});
       if(!r||!r.ok)return;
-      state={projects:data.projects.map(normalizeProject),charges:Array.isArray(data.charges)?data.charges.map(normalizeCharge):[],payrolls:Array.isArray(data.payrolls)?data.payrolls:[],cash:Array.isArray(data.cash)?data.cash.map(normalizeCash):[],tags:Array.isArray(data.tags)?data.tags.map(normalizeTag):[],settings:Object.assign({theme:'auto',onboardingDone:true,pinEnabled:false,pin:null,pinHashed:false,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0},data.settings||{})};
+      state={projects:data.projects.map(normalizeProject),charges:Array.isArray(data.charges)?data.charges.map(normalizeCharge):[],payrolls:Array.isArray(data.payrolls)?data.payrolls:[],cash:Array.isArray(data.cash)?data.cash.map(normalizeCash):[],tags:Array.isArray(data.tags)?data.tags.map(normalizeTag):[],settings:Object.assign({theme:'auto',onboardingDone:true,pinEnabled:false,pin:null,pinHashed:false,lockDelay:0,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0},data.settings||{})};
       await migratePin();
       fixTags();
       save();applyTheme();renderList();closeAllSheets();
@@ -3668,8 +3757,9 @@ function initLongPress(){
 }
 
 /* ═══════ v3.0 : NOUVEAUTÉS, À PROPOS, SPLASH À LA REPRISE ═══════ */
-const APP_VERSION='4.5';
+const APP_VERSION='4.6';
 const CHANGELOG=[
+ {v:'4.6',t:'Réglages, biométrie & expérience mobile',i:[['n','Réglages réorganisés en 5 onglets thématiques (Général, Tags, Sécurité, Rappels, Données) avec icônes SVG'],['n','Délai avant verrouillage réglable (immédiat, 30 sec, 1 min, 5 min, 15 min ou au démarrage) pour le PIN et la biométrie'],['n','Version Android : empreinte digitale native, widgets d\'écran d\'accueil, export PDF natif et masquage du bouton Installer'],['n','Relevé PDF entièrement redessiné en couleur (A4) avec indicateurs, répartition et barres de progression'],['f','Accueil en une vue compacte : barre de recherche dégagée et widgets entiers avec barres proportionnelles'],['f','Widget Ajout rapide : le clavier virtuel recouvre les boutons de l\'accueil au lieu de rétrécir les icônes'],['f','Onglet Tags sur fond pastel, bouton Restaurer pleine largeur et boutons GitHub, YouTube et Nouveautés colorés dans À propos']]},
  {v:'4.5',t:'Rappels & relevé',i:[['n','Jour d\'échéance sur chaque charge (« le 5 de chaque mois »)'],['n','Rappel de début de mois : bannière + pastille sur « Gérer la paie » quand la paie du mois n\'est pas répartie ou qu\'une charge arrive à échéance'],['n','Réglages : activer le rappel et choisir le jour (1 à 28), « Plus tard » ou « Ignorer ce mois »'],['n','Relevé PDF (impression) et CSV par période : ce mois, 3 mois, année, tout'],['f','Le CSV du relevé s\'ouvre directement dans Excel (séparateur point-virgule)']]},
   {v:'4.4',t:'Robustesse et sécurité',i:[['n','Alerte claire si l\'enregistrement échoue (stockage plein ou bloqué), avec export immédiat'],['n','Message d\'erreur avec export des données au lieu d\'un écran figé'],['n','Annuler après une suppression (projet, charge, paie, tag, mouvement, ligne de caisse)'],['n','Code PIN : blocage temporaire après 5 essais ratés'],['n','Protection renforcée du site (CSP) et icône Android adaptative'],['f','Droits de la base en ligne resserrés (script 04)']]},
   {v:'4.3',t:'Suivi des charges',i:[['n','Écran Charges : jauge du pourcentage de charges gérées avec la dernière paie, charges gérées et à gérer'],['n','Touchez une charge à gérer pour la régler en tenant compte de la caisse'],['n','Charge réglée partiellement (ex. 10 000 F au lieu de 25 000 F) : le reste à gérer reste affiché'],['n','Tuile Charges de l\'accueil : nombre de charges à gérer']]},
@@ -3822,6 +3912,37 @@ function wgBuild(){
   document.querySelector('#wgAdd .wg-chips').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const inp=document.getElementById('wgAmt');const cur=Number(inp.value.replace(/\D/g,''))||0;inp.value=fmt(cur+Number(b.dataset.a));wgAmtInput();});
   document.getElementById('wgGo').addEventListener('click',wgAddMoney);
   document.getElementById('wgProj').addEventListener('change',wgAmtInput);
+  // Verrouiller la hauteur de l'accueil uniquement pendant la saisie dans l'ajout rapide
+  // afin que le clavier virtuel recouvre les boutons au lieu de les écraser.
+  const wgAddEl=document.getElementById('wgAdd');
+  let wgMaxW=window.innerWidth,wgMaxH=window.innerHeight,wgKbTimer=null;
+  const syncHomeH=()=>{
+    if(Math.abs(window.innerWidth-wgMaxW)>20){wgMaxW=window.innerWidth;wgMaxH=window.innerHeight;}
+    else if(window.innerHeight>wgMaxH){wgMaxH=window.innerHeight;}
+    if(!document.body.classList.contains('wg-kb')&&wgMaxH>0){
+      document.documentElement.style.setProperty('--home-h',wgMaxH+'px');
+    }
+  };
+  syncHomeH();
+  window.addEventListener('resize',syncHomeH,{passive:true});
+  window.addEventListener('orientationchange',()=>{setTimeout(()=>{wgMaxW=window.innerWidth;wgMaxH=window.innerHeight;if(!document.body.classList.contains('wg-kb'))document.documentElement.style.setProperty('--home-h',wgMaxH+'px');},200);},{passive:true});
+  wgAddEl.addEventListener('focusin',e=>{
+    if(!e.target||!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;
+    clearTimeout(wgKbTimer);
+    if(wgMaxH>0)document.documentElement.style.setProperty('--home-h',wgMaxH+'px');
+    document.body.classList.add('wg-kb');
+    setTimeout(()=>{if(document.body.classList.contains('wg-kb'))window.scrollTo(0,0);},60);
+  });
+  wgAddEl.addEventListener('focusout',()=>{
+    clearTimeout(wgKbTimer);
+    wgKbTimer=setTimeout(()=>{
+      const a=document.activeElement;
+      if(!a||!wgAddEl.contains(a)||!/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)){
+        document.body.classList.remove('wg-kb');
+        syncHomeH();
+      }
+    },100);
+  });
   document.getElementById('wgQuote').addEventListener('click',()=>wgNextQuote(true));
   tr.addEventListener('scroll',wgUpdateDots,{passive:true});
   tr.addEventListener('click',wgTrackClick);
@@ -5793,7 +5914,13 @@ document.addEventListener('DOMContentLoaded',()=>{
     document.getElementById('pinChangeItem').style.display=state.settings.pinEnabled?'flex':'none';
     document.getElementById('bioToggle').classList.toggle('on',!!state.settings.biometricCredId);
     document.getElementById('bioToggle').setAttribute('aria-checked',state.settings.biometricCredId?'true':'false');
-    updateNotifUI();applyTheme();updateBioDesc();renderTagsSettings();if(typeof renderCloudSettings==='function')renderCloudSettings();openSheet('settingsSheet');
+    updateNotifUI();applyTheme();updateBioDesc();syncLockDelayUI();renderTagsSettings();if(typeof renderCloudSettings==='function')renderCloudSettings();openSheet('settingsSheet');
+  });
+  const lockDelaySelEl=document.getElementById('lockDelaySel');
+  if(lockDelaySelEl)lockDelaySelEl.addEventListener('change',()=>{
+    state.settings.lockDelay=Number(lockDelaySelEl.value);
+    save();syncLockDelayUI();resetIdleLock();
+    showToast(state.settings.lockDelay===0?'Verrouillage immédiat':state.settings.lockDelay===-1?'Verrouillage au démarrage':'Délai enregistré');
   });
   document.getElementById('themeSeg').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;state.settings.theme=btn.dataset.mode;save();applyTheme();});
   document.getElementById('pinToggle').addEventListener('click',async()=>{
@@ -5804,7 +5931,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       document.getElementById('pinToggle').classList.remove('on');document.getElementById('pinToggle').setAttribute('aria-checked','false');
       document.getElementById('pinChangeItem').style.display='none';
       document.getElementById('bioToggle').classList.remove('on');document.getElementById('bioToggle').setAttribute('aria-checked','false');
-      updateBioDesc();
+      updateBioDesc();syncLockDelayUI();resetIdleLock();
     } else showPinSheet();
   });
   document.getElementById('changePinBtn').addEventListener('click',showPinSheet);
@@ -5852,7 +5979,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(r3.checked){try{await sb('/rest/v1/user_data?user_id=eq.'+cloudSess.user.id,{method:'DELETE'});}catch(e){await infoModal('Compte non effacé',cloudMsgFr(e));return;}}
       cloudDrop(false);
     }
-    state={projects:[],charges:[],payrolls:[],cash:[],tags:[],settings:{theme:state.settings.theme,onboardingDone:true,pinEnabled:false,pin:null,pinHashed:false,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0}};
+    state={projects:[],charges:[],payrolls:[],cash:[],tags:[],settings:{theme:state.settings.theme,onboardingDone:true,pinEnabled:false,pin:null,pinHashed:false,lockDelay:0,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0}};
     save();applyTheme();renderList();closeAllSheets();
     showToast('Données effacées');
   });

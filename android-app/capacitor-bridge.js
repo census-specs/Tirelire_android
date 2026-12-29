@@ -55,6 +55,7 @@
     st.textContent = [
       'body.is-android-apk #installBtn{display:none!important;}',
       'body.is-android-apk.view-home{height:100dvh;max-height:100dvh;overflow:hidden;display:flex;flex-direction:column;}',
+      'body.is-android-apk.view-home.wg-kb{height:var(--home-h,100lvh)!important;min-height:var(--home-h,100lvh)!important;max-height:none!important;overflow:hidden!important;}',
       'body.is-android-apk.view-home .app-header{flex:none;position:relative;z-index:1;padding-top:calc(env(safe-area-inset-top) + 12px)!important;padding-bottom:32px!important;border-radius:0 0 24px 24px!important;}',
       'body.is-android-apk.view-home .hub{flex:1 1 auto;min-height:0!important;height:auto!important;width:100%;max-width:560px;margin:0 auto;padding:0 14px calc(10px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;overflow:visible!important;}',
       'body.is-android-apk.view-home .sr-pill{flex:none!important;position:relative!important;z-index:5!important;height:42px!important;margin:-21px 0 8px!important;padding:0 14px!important;border-radius:14px!important;font-size:13.5px!important;}',
@@ -194,12 +195,18 @@
       if (!avail || !avail.available) {
         throw new Error((avail && avail.reason) || 'Aucun capteur biométrique disponible.');
       }
-      var auth = await TirelireBiometric.authenticate({
-        title: "Activer l'empreinte",
-        subtitle: 'Tirelire',
-        description: 'Confirmez votre empreinte digitale pour activer le déverrouillage rapide.',
-        negativeButtonText: 'Annuler'
-      });
+      if (typeof window.tirelireSuppressLock === 'function') window.tirelireSuppressLock(60000);
+      var auth;
+      try {
+        auth = await TirelireBiometric.authenticate({
+          title: "Activer l'empreinte",
+          subtitle: 'Tirelire',
+          description: 'Confirmez votre empreinte digitale pour activer le déverrouillage rapide.',
+          negativeButtonText: 'Annuler'
+        });
+      } finally {
+        if (typeof window.tirelireSuppressLock === 'function') window.tirelireSuppressLock(1200);
+      }
       if (!auth || !auth.success) throw new Error('Annulé');
       stObj.settings.biometricCredId = BIO_FLAG;
       if (typeof window.save === 'function') window.save();
@@ -210,12 +217,18 @@
       if (!stObj || !stObj.settings || !stObj.settings.biometricCredId) {
         throw new Error('Aucune empreinte activée');
       }
-      var auth = await TirelireBiometric.authenticate({
-        title: 'Déverrouiller Tirelire',
-        subtitle: 'Authentification biométrique',
-        description: 'Touchez le capteur pour accéder à vos projets.',
-        negativeButtonText: 'Utiliser le code PIN'
-      });
+      if (typeof window.tirelireSuppressLock === 'function') window.tirelireSuppressLock(60000);
+      var auth;
+      try {
+        auth = await TirelireBiometric.authenticate({
+          title: 'Déverrouiller Tirelire',
+          subtitle: 'Authentification biométrique',
+          description: 'Touchez le capteur pour accéder à vos projets.',
+          negativeButtonText: 'Utiliser le code PIN'
+        });
+      } finally {
+        if (typeof window.tirelireSuppressLock === 'function') window.tirelireSuppressLock(1200);
+      }
       return !!(auth && auth.success);
     };
 
@@ -771,11 +784,13 @@
     try {
       App.addListener('appStateChange', function (stState) {
         if (stState && stState.isActive) {
+          if (typeof window.tirelireCheckRelock === 'function') window.tirelireCheckRelock();
           refreshNotifPermissionState().then(function (perm) {
             if (perm === 'granted') debouncedSchedule();
           });
           debouncedWidgetSync();
         } else {
+          if (typeof window.tirelireMarkBg === 'function') window.tirelireMarkBg();
           syncAndroidWidgets();
         }
       });

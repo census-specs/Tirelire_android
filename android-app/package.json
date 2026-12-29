@@ -1,6 +1,6 @@
 {
   "name": "tirelire-apk",
-  "version": "4.5.0",
+  "version": "4.6.0",
   "private": true,
   "description": "Enveloppe Android native (Capacitor) de Tirelire — générée par GitHub Actions",
   "dependencies": {
