@@ -3,5 +3,27 @@
   "appName": "Tirelire",
   "webDir": "www",
   "backgroundColor": "#0E2A1C",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0E2A1C"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#0E2A1C",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_INSIDE",
+      "splashFullScreen": false,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#123B27"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_tirelire",
+      "iconColor": "#2E7D52"
+    }
+  }
 }

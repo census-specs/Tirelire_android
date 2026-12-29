@@ -1,12 +1,19 @@
 name: Construire l'APK Android
 
-# Lancement : onglet Actions > « Construire l'APK Android » > Run workflow
-# ou automatiquement quand vous poussez une étiquette de version (ex. v2.8).
+# Construit automatiquement l'APK installable Tirelire à chaque push vers main/master,
+# à chaque étiquette de version (ex. v4.5), ou manuellement depuis l'onglet Actions.
 on:
-  workflow_dispatch:
   push:
+    branches:
+      - main
+      - master
     tags:
       - 'v*'
+  workflow_dispatch:
+
+concurrency:
+  group: tirelire-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -21,10 +28,17 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@v4
 
-      - name: Installer Node.js
+      - name: Lire la version de l'application
+        id: meta
+        run: |
+          APP_VER=$(python3 -c "import re,pathlib; t=pathlib.Path('../index.html').read_text(encoding='utf-8'); m=re.search(r\"const\s+APP_VERSION\s*=\s*['\\\"]([^'\\\"]+)['\\\"]\", t); print(m.group(1) if m else '4.5')")
+          echo "version=$APP_VER" >> "$GITHUB_OUTPUT"
+          echo "Version détectée : $APP_VER"
+
+      - name: Installer Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Installer Java 17
         uses: actions/setup-java@v4
@@ -32,38 +46,125 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Installer Capacitor
-        run: npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+      - name: Mettre en cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android-app/package.json') }}
+          restore-keys: gradle-${{ runner.os }}-
 
-      - name: Copier l'application dans www/
+      - name: Installer l'outil de rendu d'icônes (librsvg2-bin)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+
+      - name: Préparer la clé de signature
+        id: sign
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/android-app/release.keystore"
+            echo "mode=release" >> "$GITHUB_OUTPUT"
+            echo "ANDROID_KEYSTORE_PATH=$GITHUB_WORKSPACE/android-app/release.keystore" >> "$GITHUB_ENV"
+            echo "Signature Release activée via GitHub Secrets."
+          else
+            echo "mode=debug" >> "$GITHUB_OUTPUT"
+            echo "Aucun secret de signature Release — utilisation d'un APK Debug (signature persistante mise en cache)."
+          fi
+
+      - name: Mettre en cache la clé Debug persistante (mises à jour sans conflit)
+        if: steps.sign.outputs.mode == 'debug'
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: tirelire-debug-keystore-v1
+
+      - name: Créer la clé Debug si absente
+        if: steps.sign.outputs.mode == 'debug'
+        run: |
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            mkdir -p "$HOME/.android"
+            keytool -genkey -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Tirelire Debug,O=Tirelire,C=CM"
+          fi
+
+      - name: Installer Capacitor et les plugins natifs Android
+        run: npm install --no-audit --no-fund
+
+      - name: Copier l'application complète dans www/
+        run: |
+          rm -rf www
           mkdir -p www
-          cp ../index.html ../sw.js ../manifest.webmanifest ../icon.svg ../icon-180.png ../icon-192.png ../icon-512.png www/
+          cp ../index.html ../config.js ../sw.js ../manifest.webmanifest ../projet.html \
+             ../icon.svg ../icon-180.png ../icon-192.png ../icon-512.png \
+             ../icon-maskable-192.png ../icon-maskable-512.png \
+             ./capacitor-bridge.js www/
 
       - name: Créer le projet Android
         run: npx cap add android
 
-      - name: Mettre l'icône de Tirelire
-        run: ./scripts/android-icons.sh
+      - name: Générer les icônes adaptatives, monochrome, notification et splash
+        run: |
+          chmod +x ./scripts/android-icons.sh
+          ./scripts/android-icons.sh
 
-      - name: Synchroniser
+      - name: Configurer permissions, notifications, raccourcis, version et pont natif
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: python3 ./scripts/configure-android.py
+
+      - name: Synchroniser Capacitor avec Android
         run: npx cap sync android
 
-      - name: Compiler l'APK
+      - name: Compiler l'APK Release signé
+        if: steps.sign.outputs.mode == 'release'
+        working-directory: android-app/android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Compiler l'APK Debug installable
+        if: steps.sign.outputs.mode == 'debug'
         working-directory: android-app/android
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Renommer l'APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Tirelire.apk
+      - name: Préparer l'APK final
+        run: |
+          VER="${{ steps.meta.outputs.version }}"
+          if [ "${{ steps.sign.outputs.mode }}" = "release" ]; then
+            SRC="android/app/build/outputs/apk/release/app-release.apk"
+          else
+            SRC="android/app/build/outputs/apk/debug/app-debug.apk"
+          fi
+          cp "$SRC" "Tirelire.apk"
+          cp "$SRC" "Tirelire-v${VER}.apk"
+          ls -lh Tirelire.apk "Tirelire-v${VER}.apk"
 
       - name: Publier l'APK (téléchargeable dans l'onglet Actions)
         uses: actions/upload-artifact@v4
         with:
-          name: Tirelire-apk
-          path: android-app/Tirelire.apk
+          name: Tirelire-apk-v${{ steps.meta.outputs.version }}
+          path: |
+            android-app/Tirelire.apk
+            android-app/Tirelire-v${{ steps.meta.outputs.version }}.apk
+          retention-days: 30
 
-      - name: Joindre l'APK à la release (si étiquette de version)
+      - name: Créer une Release GitHub avec l'APK (sur étiquette v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: android-app/Tirelire.apk
+          files: |
+            android-app/Tirelire.apk
+            android-app/Tirelire-v${{ steps.meta.outputs.version }}.apk
+          generate_release_notes: true

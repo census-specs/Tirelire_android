@@ -1,6 +1,18 @@
 {
   "name": "tirelire-apk",
-  "version": "1.0.0",
+  "version": "4.5.0",
   "private": true,
-  "description": "Enveloppe Android (Capacitor) de Tirelire — générée par GitHub Actions"
+  "description": "Enveloppe Android native (Capacitor) de Tirelire — générée par GitHub Actions",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/haptics": "^6.0.2",
+    "@capacitor/local-notifications": "^6.1.2",
+    "@capacitor/share": "^6.0.3",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.2"
+  }
 }
