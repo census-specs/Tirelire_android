@@ -128,29 +128,30 @@ h1,h2,p{margin:0}
 
   function render(p){
     $('sk').remove();
+    var isExp=p.project_kind==='expense';
     document.title=p.title+' — Tirelire';
     var owner=p.owner||'un membre Tirelire';
     $('ownerName').textContent='@'+owner;$('av').textContent=(owner[0]||'?').toUpperCase();
     var say=$('say');
     say.appendChild(document.createTextNode('Bonjour, je m\'appelle '));say.appendChild(el('b','',owner));
-    say.appendChild(document.createTextNode(', je viens de créer le projet '));say.appendChild(el('b','',p.title));
-    if(p.description){say.appendChild(document.createTextNode(' dont l\'objectif est de '));say.appendChild(el('em','',p.description.replace(/[.\s]+$/,'')));}
+    say.appendChild(document.createTextNode(', je viens de créer le projet '+(isExp?'de dépense prévue ':'')));say.appendChild(el('b','',p.title));
+    if(p.description){say.appendChild(document.createTextNode(isExp?' pour ':' dont l\'objectif est de '));say.appendChild(el('em','',p.description.replace(/[.\s]+$/,'')));}
     say.appendChild(document.createTextNode('.'));
     $('intro').hidden=false;
 
     var goal=Number(p.goal)||0,amount=Math.max(0,Number(p.amount)||0),pct=goal>0?Math.min(100,Math.round(amount/goal*100)):0,rest=Math.max(0,goal-amount);
-    var card=el('section','card');card.appendChild(el('div','lead-in','Voici l\'état actuel du projet'));
+    var card=el('section','card');card.appendChild(el('div','lead-in',isExp?'Voici l\'avancement de cette provision':'Voici l\'état actuel du projet'));
     var prog=el('div','prog'),ring=el('div','ring');
     ring.innerHTML='<svg viewBox="0 0 120 120"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A9B6E"/><stop offset="1" stop-color="#1B4D33"/></linearGradient></defs><circle class="tr" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle class="pg" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round"/></svg>';
     var pc=el('div','pc');pc.appendChild(document.createTextNode(String(pct)));pc.appendChild(el('small','','%'));ring.appendChild(pc);
     var nums=el('div','nums'),big=el('div','big');big.appendChild(document.createTextNode(fmt(amount)+' '));big.appendChild(el('small','','FCFA'));
-    nums.appendChild(big);nums.appendChild(el('div','sub',goal>0?'sur un objectif de '+fmt(goal)+' FCFA':'Objectif libre'));
+    nums.appendChild(big);nums.appendChild(el('div','sub',goal>0?(isExp?'sur un budget prévu de '+fmt(goal)+' FCFA':'sur un objectif de '+fmt(goal)+' FCFA'):(isExp?'Budget libre':'Objectif libre')));
     if(goal>0&&p.status!=='realized'&&rest>0){var r=el('div','rest');r.appendChild(el('span','','Reste'));r.appendChild(el('b','',fmt(rest)+' FCFA'));nums.appendChild(r);}
     prog.appendChild(ring);prog.appendChild(nums);card.appendChild(prog);
     var b=el('div','banner');
-    if(p.status==='realized'){b.className='banner ok';b.textContent='🎉 Objectif atteint : ce projet a été réalisé. Merci à tous !';}
+    if(p.status==='realized'){b.className='banner ok';b.textContent=isExp?'🎉 Budget atteint : cette dépense a été soldée. Merci à tous !':'🎉 Objectif atteint : ce projet a été réalisé. Merci à tous !';}
     else if(p.status==='closed'){b.className='banner warn';b.textContent='Les participations sont closes pour ce projet.';}
-    else if(goal>0&&amount>=goal){b.className='banner ok';b.textContent='🎯 L\'objectif est atteint !';}
+    else if(goal>0&&amount>=goal){b.className='banner ok';b.textContent=isExp?'🎯 Le budget prévu est atteint !':'🎯 L\'objectif est atteint !';}
     card.appendChild(b);
     var st=el('div','stats'),s1=el('div','stat'),s2=el('div','stat');
     s1.appendChild(el('b','',String((Number(p.members)||0)+1)));s1.appendChild(el('span','',((Number(p.members)||0)+1)>1?'participants':'participant'));

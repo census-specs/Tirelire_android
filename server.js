@@ -26,7 +26,7 @@ app.use((req, res, next) => {
   if (BLOCKED_PREFIXES.some((prefix) => reqPath === prefix || reqPath.startsWith(`${prefix}/`))) {
     return res.status(404).end();
   }
-  if (reqPath === '/sw.js' || reqPath === '/config.js') {
+  if (reqPath === '/' || reqPath === '/index.html' || reqPath === '/projet.html' || reqPath === '/sw.js' || reqPath === '/config.js') {
     res.setHeader('Cache-Control', 'no-cache');
   }
   next();

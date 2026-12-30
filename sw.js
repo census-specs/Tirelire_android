@@ -1,7 +1,7 @@
 /* Tirelire — service worker (v3.2)
    Stratégie : cache d'abord + mise à jour en arrière-plan, pour un lancement
    instantané et fonctionnel sans réseau. Les nouveautés s'appliquent au lancement suivant. */
-const VERSION = 'tirelire-v4.6';
+const VERSION = 'tirelire-v4.6.2';
 const SHELL = [
   './',
   './index.html',
@@ -44,21 +44,18 @@ self.addEventListener('fetch', (event) => {
   // Pages publiques des projets partagés : toujours le réseau (jamais la copie de l'app).
   if (url.pathname.startsWith('/p/') || url.pathname.endsWith('/projet.html')) return;
 
-  // Page principale : on sert la copie en cache, on la rafraîchit en arrière-plan.
+  // Page principale : réseau d'abord avec repli sur le cache hors ligne, pour afficher les mises à jour immédiatement.
   if (req.mode === 'navigate') {
     event.respondWith(
-      caches.match('./index.html').then((cached) => {
-        const network = fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(VERSION).then((c) => c.put('./index.html', copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
-        return cached || network;
-      })
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then((c) => c.put('./index.html', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
     );
     return;
   }

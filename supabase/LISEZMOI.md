@@ -11,8 +11,9 @@ Tirelire fonctionne sans compte. Cette configuration est **à faire une seule fo
 1. Menu de gauche → **SQL Editor** → **New query**.
 2. Ouvrez `supabase/01_comptes_et_sync.sql`, copiez tout, collez, cliquez **Run**.
 3. Nouvelle *query*, puis même chose avec `supabase/02_projets_partages.sql` (projets partagés, v4.1).
-4. Nouvelle *query*, puis `supabase/03_versements.sql` (versements Mobile Money, v4.2). **Ordre : 01, 02, puis 03.**
-5. Résultat attendu à chaque fois : *Success. No rows returned*. Vous pouvez les relancer sans risque.
+4. Nouvelle *query*, puis `supabase/03_versements.sql` (versements Mobile Money, v4.2).
+5. Nouvelle *query*, puis `supabase/04_types_projets.sql` (distinction Épargne / Dépense prévue, v4.6). **Ordre : 01, 02, 03, puis 04.**
+6. Résultat attendu à chaque fois : *Success. No rows returned*. Vous pouvez les relancer sans risque.
 
 ## 3. Régler l'e-mail
 Menu **Authentication** → **Sign In / Providers** (ou *Providers*) → **Email** : activé.

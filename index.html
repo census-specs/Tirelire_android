@@ -1055,6 +1055,50 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
   #settingsSheet{max-width:540px;margin:0 auto;border-radius:26px 26px 0 0;box-shadow:0 -12px 48px -18px rgba(14,42,28,.35);}
 }
 @media (prefers-reduced-motion:reduce){.st-panel.active,.st-tab,.st-tab svg{animation:none;transition:none;}}
+/* v4.6 : Distinction Épargne vs Dépense prévue */
+.total-split{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.82);position:relative;z-index:1;}
+.total-split span{display:inline-flex;align-items:center;gap:5px;}
+.total-split b{color:#fff;font-weight:750;}
+.total-split i{width:7px;height:7px;border-radius:50%;display:inline-block;}
+.kind-filter{display:flex;gap:6px;margin:-4px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:4px;box-shadow:var(--shadow);}
+.kind-filter button{flex:1;padding:8px 6px;border-radius:9px;font-size:12.5px;font-weight:650;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;transition:background .16s,color .16s;min-height:38px;white-space:nowrap;}
+.kind-filter button.sel{background:var(--mint-100);color:var(--forest-700);font-weight:750;}
+[data-theme="dark"] .kind-filter button.sel{background:rgba(74,155,110,.22);color:#9FD8B6;}
+.kind-filter button[data-kind="expense"].sel{background:rgba(217,119,6,.14);color:#B45309;}
+[data-theme="dark"] .kind-filter button[data-kind="expense"].sel{background:rgba(245,158,11,.2);color:#FCD34D;}
+.kind-filter .kf-n{font-size:11px;font-weight:750;opacity:.82;}
+.kind-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.kind-opt{display:flex;align-items:center;gap:10px;padding:11px;border-radius:14px;border:1.5px solid var(--line);background:var(--input-bg);color:var(--ink);text-align:left;transition:border-color .16s,background .16s,transform .12s;min-height:58px;}
+.kind-opt:active{transform:scale(.98);}
+.kind-opt .ko-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--card);color:var(--muted);}
+.kind-opt .ko-txt{min-width:0;flex:1;}
+.kind-opt .ko-txt b{display:block;font-size:13.5px;font-weight:720;line-height:1.2;}
+.kind-opt .ko-txt small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.25;}
+.kind-opt.sel[data-k="saving"]{border-color:var(--forest-500);background:var(--mint-100);}
+.kind-opt.sel[data-k="saving"] .ko-ic{background:var(--forest-500);color:#fff;}
+.kind-opt.sel[data-k="expense"]{border-color:#D97706;background:rgba(217,119,6,.11);}
+.kind-opt.sel[data-k="expense"] .ko-ic{background:#D97706;color:#fff;}
+[data-theme="dark"] .kind-opt.sel[data-k="saving"]{background:rgba(46,125,82,.22);}
+[data-theme="dark"] .kind-opt.sel[data-k="expense"]{border-color:#F59E0B;background:rgba(245,158,11,.18);}
+.kind-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid rgba(14,42,28,.06);border-radius:16px;padding:10px 12px;margin-top:12px;box-shadow:var(--shadow);}
+.kind-bar-lbl{min-width:0;flex:1;}
+.kind-bar-lbl b{display:block;font-size:13px;font-weight:700;color:var(--ink);}
+.kind-bar-lbl small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.3;}
+.kind-tog{display:inline-flex;background:var(--input-bg);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;flex:none;}
+.kind-tog button{padding:7px 10px;min-height:36px;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted);transition:background .16s,color .16s;white-space:nowrap;}
+.kind-tog button.sel[data-k="saving"]{background:var(--forest-500);color:#fff;}
+.kind-tog button.sel[data-k="expense"]{background:#D97706;color:#fff;}
+.p-kind-tag{display:inline-block;font-size:10.5px;font-weight:750;padding:1.5px 7px;border-radius:6px;margin-left:6px;vertical-align:1px;flex:none;letter-spacing:.1px;}
+.p-kind-tag.exp{background:rgba(217,119,6,.14);color:#B45309;}
+[data-theme="dark"] .p-kind-tag.exp{background:rgba(245,158,11,.2);color:#FCD34D;}
+.p-kind-tag.sav{background:var(--mint-100);color:var(--forest-700);}
+[data-theme="dark"] .p-kind-tag.sav{background:rgba(74,155,110,.22);color:#9FD8B6;}
+.p-row-l{display:flex;align-items:center;min-width:0;flex:1;}
+.p-row-l .p-name{min-width:0;}
+.qv-kind{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:13px;background:var(--input-bg);border:1px solid var(--line);margin-bottom:12px;}
+.qv-kind span{font-size:12.5px;font-weight:650;color:var(--muted);}
+.rz-recreate{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--input-bg);border:1px solid var(--line);margin-bottom:14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;}
+.rz-recreate input{width:18px;height:18px;accent-color:#D97706;flex:none;}
 </style>
 </head>
 <body>
@@ -1171,8 +1215,9 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
       <button class="header-gear" id="settingsBtn" aria-label="Réglages"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
-  <div class="total-label">Total épargné</div>
+  <div class="total-label" id="totalLabel">Total épargné</div>
   <div class="total" id="totalSaved">0 FCFA</div>
+  <div class="total-split" id="totalSplit" style="display:none"></div>
   <div class="header-progress" id="headerProgress" style="display:none"></div>
 </header>
 
@@ -1188,7 +1233,7 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
 <main class="content">
   <div class="home-tabs" id="homeTabs" role="tablist" style="display:none">
     <button type="button" role="tab" data-tab="active" class="sel">En cours <span class="tab-count" id="tabCountActive">0</span></button>
-    <button type="button" role="tab" data-tab="done">Réalisés <span class="tab-count" id="tabCountDone">0</span></button>
+    <button type="button" role="tab" data-tab="done"><span id="tabDoneLabel">Réalisés</span> <span class="tab-count" id="tabCountDone">0</span></button>
   </div>
   <div class="cash-card" id="cashCard">
     <div class="cash-top" id="cashTop">
@@ -1230,6 +1275,11 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
     <button class="bb-close" id="backupClose" aria-label="Me le rappeler plus tard"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="section-head" id="listHead" style="display:none"><h2 id="listHeadTitle">Mes projets</h2><div class="view-toggle" id="viewToggle" style="display:none"><button type="button" data-view="tags">Tags</button><button type="button" data-view="list">Liste</button></div></div>
+  <div class="kind-filter" id="homeKindFilter" role="group" aria-label="Filtrer par type de projet" style="display:none">
+    <button type="button" data-kind="all" class="sel">Tous <span class="kf-n" id="kfAll">0</span></button>
+    <button type="button" data-kind="saving">Épargne <span class="kf-n" id="kfSav">0</span></button>
+    <button type="button" data-kind="expense">Dépenses <span class="kf-n" id="kfExp">0</span></button>
+  </div>
   <div id="projectList"></div>
   <div class="empty-state" id="emptyState">
     <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="13" rx="3"/><path d="M2.5 11h19"/><path d="M16.5 15.5h2"/><circle cx="12" cy="4" r="1.6"/></svg>
@@ -1282,12 +1332,25 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
 <div class="sheet" id="projectSheet">
   <div class="grabber"></div>
   <h2 id="sheetTitle">Nouveau projet</h2>
-  <div class="field"><label for="pName">Nom du projet</label><input id="pName" type="text" placeholder="Ex : Acheter une télé" maxlength="40" autocomplete="off"></div>
-  <div class="field"><label>Tag (type de projet)</label><div class="cat-picker" id="pTagPicker"></div></div>
-  <div class="field-row"><div class="field"><label for="pGoal">Objectif (FCFA)</label><input id="pGoal" type="text" inputmode="numeric" placeholder="150 000"></div><div class="field"><label for="pDeadline">Échéance</label><input id="pDeadline" type="date"></div></div>
+  <div class="field">
+    <label>Type de projet</label>
+    <div class="kind-picker" id="pKindPicker" role="radiogroup" aria-label="Type de projet">
+      <button type="button" class="kind-opt sel" data-k="saving" role="radio" aria-checked="true">
+        <span class="ko-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+        <span class="ko-txt"><b>Épargne</b><small>Bien, capital, projet</small></span>
+      </button>
+      <button type="button" class="kind-opt" data-k="expense" role="radio" aria-checked="false">
+        <span class="ko-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>
+        <span class="ko-txt"><b>Dépense prévue</b><small>Scolarité, facture, fête</small></span>
+      </button>
+    </div>
+  </div>
+  <div class="field"><label for="pName">Nom du projet</label><input id="pName" type="text" placeholder="Ex : Acheter un terrain" maxlength="40" autocomplete="off"></div>
+  <div class="field"><label>Tag (thème ou dossier)</label><div class="cat-picker" id="pTagPicker"></div></div>
+  <div class="field-row"><div class="field"><label for="pGoal" id="pGoalLbl">Objectif (FCFA)</label><input id="pGoal" type="text" inputmode="numeric" placeholder="150 000"></div><div class="field"><label for="pDeadline">Échéance</label><input id="pDeadline" type="date"></div></div>
   <div class="field"><label>Couleur du projet</label><div class="color-grid" id="colorGrid"></div></div>
   <div class="field"><label>Icône</label><div class="icon-tabs" id="iconTabs"></div><div class="icon-grid" id="iconGrid"></div></div>
-  <div class="field"><label for="pChallengePreset">Défi d'épargne</label><select id="pChallengePreset"><option value="none">Aucun défi</option><option value="52w">52 semaines progressif (classique)</option><option value="30d">30 jours à montant fixe</option><option value="12m">12 mois à montant fixe</option><option value="26w">26 semaines progressif</option><option value="100d">100 jours progressif</option><option value="90d">90 jours à montant fixe</option><option value="custom">Personnalisé...</option></select></div>
+  <div class="field"><label for="pChallengePreset" id="pChallengeLbl">Défi d'épargne</label><select id="pChallengePreset"><option value="none">Aucun défi</option><option value="52w">52 semaines progressif (classique)</option><option value="30d">30 jours à montant fixe</option><option value="12m">12 mois à montant fixe</option><option value="26w">26 semaines progressif</option><option value="100d">100 jours progressif</option><option value="90d">90 jours à montant fixe</option><option value="custom">Personnalisé...</option></select></div>
   <div id="challengeDetails" style="display:none">
     <div class="field"><label for="pChallengeName">Nom du défi (optionnel)</label><input id="pChallengeName" type="text" maxlength="30" placeholder="Ex : Défi vacances"></div>
     <div class="field-row"><div class="field"><label for="pChallengeUnit">Unité</label><select id="pChallengeUnit"><option value="day">Jours</option><option value="week">Semaines</option><option value="month">Mois</option></select></div><div class="field"><label for="pChallengeTotal">Durée (nb périodes)</label><input id="pChallengeTotal" type="number" min="1" max="365" value="52"></div></div>
@@ -1353,11 +1416,12 @@ body.view-home .hub-foot{flex:none;margin:4px auto 0;padding:2px 8px;font-size:1
 
 <div class="sheet" id="realizeSheet">
   <div class="grabber"></div>
-  <h2>Réaliser le projet</h2>
+  <h2 id="rzTitle">Réaliser le projet</h2>
   <div class="rz-ref" id="rzRef"></div>
   <div class="field"><label for="rzAmount">Montant payé (FCFA)</label><div class="amount-wrap" style="margin-bottom:0"><input id="rzAmount" type="text" inputmode="numeric" placeholder="0"><span>FCFA</span></div></div>
-  <div class="field"><label for="rzDate">Date de la réalisation</label><input id="rzDate" type="date"></div>
+  <div class="field"><label for="rzDate" id="rzDateLbl">Date de la réalisation</label><input id="rzDate" type="date"></div>
   <div class="field"><label for="rzNote">Note (optionnel)</label><input id="rzNote" type="text" maxlength="60" placeholder="Ex : Télé payée en magasin" autocomplete="off"></div>
+  <label class="rz-recreate" id="rzRecreateWrap" style="display:none"><input type="checkbox" id="rzRecreate"><span>Prévoir la prochaine échéance (recréer ce projet à 0 FCFA)</span></label>
   <div class="payroll-summary" id="rzSummary"></div>
   <div id="rzWarning"></div>
   <button class="btn-primary btn-block" id="saveRealize">Réaliser le projet</button>
@@ -1927,9 +1991,9 @@ function iconSvg(k,s){const b=ICONS[k]||ICONS.bag;return '<svg viewBox="0 0 24 2
 const STORAGE_KEY='tirelire.v2';
 const nf=new Intl.NumberFormat('fr-FR');
 let state={projects:[],charges:[],payrolls:[],cash:[],tags:[],settings:{theme:'auto',onboardingDone:false,pinEnabled:false,pin:null,pinHashed:false,lockDelay:0,lastExport:0,backupSnooze:0,notifEnabled:false,biometricCredId:null,lastChange:0}};
-let currentProjectId=null,pendingMode='in',selectedIcon='bag',selectedColor='#2E7D52',selectedPalette=0,pendingContributorId=null,pendingTxId=null,projectEditMode=false,existingChallenge=null,pinBuffer='';
+let currentProjectId=null,pendingMode='in',selectedIcon='bag',selectedColor='#2E7D52',selectedPalette=0,pendingContributorId=null,pendingTxId=null,projectEditMode=false,projectKind='saving',existingChallenge=null,pinBuffer='';
 let obSlideIdx=0,obScrollPending=false,editingChargeId=null,chargeIcon='card',chargeCategoryId='logement';
-let homeTab='active';
+let homeTab='active',homeKindFilter='all';
 
 function fmt(n){return nf.format(Math.round(n)).replace(/\u202f/g,' ').replace(/\u00a0/g,' ');}
 function money(n){return fmt(n)+' FCFA';}
@@ -1966,7 +2030,26 @@ function challengeInfo(p){
   return {amounts,paid,paidCount,paidSum,late,start:start.getTime(),unitMs,name:ch.name||null,unit:ch.unit,mode:ch.mode,totalUnit:ch.total,doneUnit:done,targetByNow,totalTarget:amounts.reduce((a,b)=>a+b,0),base:ch.base,increment:ch.increment||0};
 }
 function safeIso(v){const d=new Date(v);return(v&&!isNaN(d.getTime())&&Math.abs(d.getTime())<8.64e15)?d.toISOString():new Date().toISOString();}
-function normalizeProject(p){return {id:p.id||uid(),name:p.name||'Projet',icon:p.icon||'bag',color:p.color||'#2E7D52',goal:Number(p.goal)||0,deadline:p.deadline||null,reminder:p.reminder||'off',lastReminder:p.lastReminder||0,shared:!!p.shared,cloud:(p.cloud&&p.cloud.id)?{id:String(p.cloud.id),slug:String(p.cloud.slug||''),applied:Array.isArray(p.cloud.applied)?p.cloud.applied.slice(-500).map(String):[]}:null,participants:Array.isArray(p.participants)?p.participants:[],challenge:migrateChallenge(p.challenge,p.created),transactions:Array.isArray(p.transactions)?p.transactions.map(t=>({id:t.id||uid(),amount:Number(t.amount)||0,note:t.note||'',date:safeIso(t.date),contributorId:t.contributorId||null,payrollId:t.payrollId||null,categoryId:resolveCat(t.categoryId,t.categoryLabel),realization:!!t.realization,transferId:t.transferId||null,transferName:t.transferName||'',cashId:t.cashId||null,challengeIdx:(t.challengeIdx==null||isNaN(Number(t.challengeIdx)))?null:Math.floor(Number(t.challengeIdx))})):[],realized:normalizeRealized(p.realized),tagId:p.tagId||null,_tagLabel:p.tagLabel||'',created:p.created||Date.now()};}
+function normalizeProject(p){return {id:p.id||uid(),name:p.name||'Projet',kind:(p.kind==='expense'?'expense':'saving'),icon:p.icon||'bag',color:p.color||'#2E7D52',goal:Number(p.goal)||0,deadline:p.deadline||null,reminder:p.reminder||'off',lastReminder:p.lastReminder||0,shared:!!p.shared,cloud:(p.cloud&&p.cloud.id)?{id:String(p.cloud.id),slug:String(p.cloud.slug||''),applied:Array.isArray(p.cloud.applied)?p.cloud.applied.slice(-500).map(String):[]}:null,participants:Array.isArray(p.participants)?p.participants:[],challenge:migrateChallenge(p.challenge,p.created),transactions:Array.isArray(p.transactions)?p.transactions.map(t=>({id:t.id||uid(),amount:Number(t.amount)||0,note:t.note||'',date:safeIso(t.date),contributorId:t.contributorId||null,payrollId:t.payrollId||null,categoryId:resolveCat(t.categoryId,t.categoryLabel),realization:!!t.realization,transferId:t.transferId||null,transferName:t.transferName||'',cashId:t.cashId||null,challengeIdx:(t.challengeIdx==null||isNaN(Number(t.challengeIdx)))?null:Math.floor(Number(t.challengeIdx))})):[],realized:normalizeRealized(p.realized),tagId:p.tagId||null,_tagLabel:p.tagLabel||'',created:p.created||Date.now()};}
+function isExpense(p){return !!(p&&p.kind==='expense');}
+function projectKindLabel(p){return isExpense(p)?'Dépense prévue':'Épargne';}
+function hasExpenseProjects(){return state.projects.some(p=>isExpense(p));}
+function totalByKind(kind){return state.projects.filter(p=>(kind==='expense'?isExpense(p):!isExpense(p))).reduce((s,p)=>s+balance(p),0);}
+function activeTotalByKind(kind){return activeProjects().filter(p=>(kind==='expense'?isExpense(p):!isExpense(p))).reduce((s,p)=>s+balance(p),0);}
+function totalNetSavings(){return totalByKind('saving');}
+function totalExpenseProvisions(){return totalByKind('expense');}
+function headerMainAmount(){return hasExpenseProjects()?totalNetSavings():totalSaved();}
+function setProjectKind(id,kind){
+  const p=getProject(id);if(!p)return;
+  const nk=kind==='expense'?'expense':'saving';
+  if(p.kind===nk)return;
+  p.kind=nk;
+  save();buzz(10);
+  if(document.getElementById('detailScreen').classList.contains('open')&&currentProjectId===p.id)renderDetail();
+  renderList();
+  try{if(p.cloud&&p.cloud.id&&cloudSess)sharedPushOwned();}catch(e){}
+  showToast('« '+p.name+' » classé en '+(nk==='expense'?'Dépense prévue':'Épargne'));
+}
 function normalizeCharge(c){return {id:c.id||uid(),name:c.name||'Charge',amount:Number(c.amount)||0,icon:c.icon||'card',categoryId:resolveCat(c.categoryId,c.categoryLabel),created:c.created||Date.now(),dueDay:dueOf(c.dueDay)};}
 function dueOf(v){const n=Math.round(Number(v));return n>=1&&n<=31?n:0;}
 const CASH_KINDS=['in','spend','project','charge'];
@@ -2129,14 +2212,42 @@ function withdrawalsStats(p){
   return '<div class="wd-stats"><div class="wd-row"><span>Retraits ce mois-ci</span><b>−'+fmt(month)+'</b></div><div class="wd-row wd-total"><span>Retraits depuis le début</span><b>−'+fmt(total)+'</b></div></div>';
 }
 
+function renderKindFilter(items){
+  const kf=document.getElementById('homeKindFilter');if(!kf)return;
+  if(!items||!items.length){kf.style.display='none';homeKindFilter='all';return items||[];}
+  const savN=items.filter(p=>!isExpense(p)).length;
+  const expN=items.length-savN;
+  if(expN===0&&savN===0){kf.style.display='none';return items;}
+  kf.style.display='flex';
+  document.getElementById('kfAll').textContent=items.length;
+  document.getElementById('kfSav').textContent=savN;
+  document.getElementById('kfExp').textContent=expN;
+  kf.querySelectorAll('button[data-kind]').forEach(b=>b.classList.toggle('sel',b.dataset.kind===homeKindFilter));
+  if(homeKindFilter==='saving')return items.filter(p=>!isExpense(p));
+  if(homeKindFilter==='expense')return items.filter(p=>isExpense(p));
+  return items;
+}
 function renderList(){
   const list=document.getElementById('projectList');
   const empty=document.getElementById('emptyState');
   const head=document.getElementById('listHead');
   const count=document.getElementById('projectCount');
-  document.getElementById('totalSaved').textContent=money(totalSaved());
-  const n=activeProjects().length,nd=doneProjects().length;
-  count.textContent=(n===0&&nd===0?'Aucun projet':(n===0?'Aucun projet en cours':(n===1?'1 projet':n+' projets')))+(nd>0?' · '+nd+' réalisé'+(nd>1?'s':''):'');
+  const hasExp=hasExpenseProjects(),netSav=totalNetSavings(),expProv=totalExpenseProvisions(),totAll=totalSaved();
+  const tl=document.getElementById('totalLabel'),ts=document.getElementById('totalSplit');
+  if(tl)tl.textContent=hasExp?'Épargne nette':'Total épargné';
+  document.getElementById('totalSaved').textContent=money(hasExp?netSav:totAll);
+  if(ts){
+    if(hasExp){
+      ts.style.display='flex';
+      ts.innerHTML='<span><i style="background:#F59E0B"></i>Provisions dépenses : <b>'+money(expProv)+'</b></span><span>· Total projets : <b>'+money(totAll)+'</b></span>';
+    }else ts.style.display='none';
+  }
+  const actAll=activeProjects(),n=actAll.length,nd=doneProjects().length;
+  const nSav=actAll.filter(p=>!isExpense(p)).length,nExp=n-nSav;
+  if(n===0&&nd===0)count.textContent='Aucun projet';
+  else if(n===0)count.textContent='Aucun projet en cours · '+nd+' réalisé'+(nd>1?'s':'');
+  else if(nExp>0)count.textContent=nSav+' épargne · '+nExp+' dépense'+(nExp>1?'s':'')+(nd>0?' · '+nd+' clos':'');
+  else count.textContent=(n===1?'1 projet':n+' projets')+(nd>0?' · '+nd+' réalisé'+(nd>1?'s':''):'');
   renderHomeStats();
   renderCashCard();
   const pc=document.getElementById('payrollCardTitle');
@@ -2151,13 +2262,19 @@ function renderList(){
   if(homeTab==='done'){renderDoneList(list,empty,head);return;}
   document.getElementById('listHeadTitle').textContent='Mes projets';
   if(n===0){
+    renderKindFilter([]);
     if(nd>0)setEmptyTexts('Aucun projet en cours','Appuyez sur le bouton + pour créer un nouveau projet.');
     else setEmptyTexts("Aucun projet pour l'instant",'Appuyez sur le bouton + pour créer votre première tirelire.');
     list.innerHTML='';empty.style.display='block';head.style.display='none';return;
   }
-  empty.style.display='none';head.style.display='flex';
   const dark=isDark();
-  const act=activeProjects();
+  const act=renderKindFilter(actAll);
+  head.style.display='flex';
+  if(!act.length){
+    setEmptyTexts(homeKindFilter==='expense'?'Aucune dépense prévue en cours':'Aucun projet d\'épargne en cours','Changez de filtre ci-dessus ou appuyez sur + pour en créer un.');
+    list.innerHTML='';empty.style.display='block';return;
+  }
+  empty.style.display='none';
   const view=state.settings.homeView==='list'?'list':'tags';
   const vt2=document.getElementById('viewToggle');
   if(vt2&&state.tags.length>0){vt2.style.display='flex';vt2.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.view===view));}
@@ -2170,14 +2287,14 @@ function renderDetail(){
   if(!p){closeDetail();return;}
   setDetailMode(p);
   if(p.realized){renderRealizedDetail(p);return;}
-  const bal=balance(p),goal=Number(p.goal)||0;
+  const exp=isExpense(p),bal=balance(p),goal=Number(p.goal)||0;
   const pct=goal>0?Math.min(100,Math.max(0,(bal/goal)*100)):0;
   const remain=goal>0?Math.max(goal-bal,0):0,done=goal>0&&bal>=goal;
   const color=p.color||'#2E7D52',dark=isDark();
   document.getElementById('dTitle').textContent=p.name;
   const heroBg=`linear-gradient(155deg,${adjustColor(color,-35)},${adjustColor(color,-15)} 60%,${adjustColor(color,0)})`;
   const heroIconInk=dark?adjustColor(color,55):adjustColor(color,40);
-  let heroSub=goal>0?(done?'Objectif atteint · '+money(goal):fmt(remain)+' FCFA restants · objectif '+money(goal)):'Aucun objectif défini';
+  let heroSub=goal>0?(done?(exp?'Budget atteint · prêt à payer':'Objectif atteint · '+money(goal)):fmt(remain)+' FCFA restants · '+(exp?'budget ':'objectif ')+money(goal)):(exp?'Aucun budget défini':'Aucun objectif défini');
   {const tg=tagById(p.tagId);if(tg)heroSub+=' · '+esc(tg.name);}
   let deadlineHtml='';
   if(p.deadline){
@@ -2185,11 +2302,21 @@ function renderDetail(){
     if(!isNaN(d)){
       const diffDays=Math.ceil((d-Date.now())/86400000);
       const dateStr=d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
-      if(diffDays>0&&goal>0&&remain>0){const months=Math.max(1,Math.ceil(diffDays/30));const perMonth=Math.ceil(remain/months);deadlineHtml='<div class="hero-deadline">Échéance : '+dateStr+' · '+fmt(perMonth)+' FCFA/mois</div>';}
-      else if(diffDays<=0)deadlineHtml='<div class="hero-deadline">Échéance passée ('+dateStr+')</div>';
-      else deadlineHtml='<div class="hero-deadline">Échéance : '+dateStr+'</div>';
+      if(diffDays>0&&goal>0&&remain>0){
+        const months=Math.max(1,Math.ceil(diffDays/30));const perMonth=Math.ceil(remain/months);
+        deadlineHtml='<div class="hero-deadline">'+(exp?'À payer le ':'Échéance : ')+dateStr+(exp?' (dans '+diffDays+' j)':'')+' · '+fmt(perMonth)+' FCFA/mois</div>';
+      }
+      else if(diffDays===0)deadlineHtml='<div class="hero-deadline">'+(exp?'À régler aujourd\'hui':'Échéance : aujourd\'hui')+' ('+dateStr+')</div>';
+      else if(diffDays<0)deadlineHtml='<div class="hero-deadline">Échéance passée ('+dateStr+')</div>';
+      else deadlineHtml='<div class="hero-deadline">'+(exp?'À payer le ':'Échéance : ')+dateStr+(diffDays>0?' (dans '+diffDays+' j)':'')+'</div>';
     }
   }
+  const kindToggleHtml='<div class="kind-bar">'
+    +'<div class="kind-bar-lbl"><b>'+(exp?'Dépense prévue (provision)':'Épargne / Acquisition')+'</b><small>'+(exp?'Mise de côté en vue d\'un paiement (hors épargne nette)':'Comptée dans votre épargne nette')+'</small></div>'
+    +'<div class="kind-tog" role="group" aria-label="Basculer le type de projet">'
+      +'<button type="button" data-k="saving"'+(exp?'':' class="sel"')+' aria-pressed="'+(exp?'false':'true')+'">Épargne</button>'
+      +'<button type="button" data-k="expense"'+(exp?' class="sel"':'')+' aria-pressed="'+(exp?'true':'false')+'">Dépense</button>'
+    +'</div></div>';
   const ch=challengeInfo(p);
   let challengeHtml='';
   if(ch){
@@ -2216,7 +2343,7 @@ function renderDetail(){
     txHtml='<div class="tx-list">'+txs.map(t=>{
       const isIn=t.amount>0,d=new Date(t.date);
       const dateStr=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-      let label=t.note&&t.note.trim()?t.note:(isIn?'Dépôt':'Retrait');
+      let label=t.note&&t.note.trim()?t.note:(isIn?'Dépôt':(exp?'Paiement':'Retrait'));
       if(!isIn){
         const cl=catLabelOf(t.categoryId);
         label=label+(cl&&!t.transferId?' · '+cl:'');
@@ -2228,7 +2355,8 @@ function renderDetail(){
     }).join('')+'</div>';
   }
   document.getElementById('dBody').innerHTML=
-    '<div class="hero" style="background:'+heroBg+'"><div class="hero-icon" style="background:rgba(255,255,255,.16);color:'+heroIconInk+'">'+iconSvg(p.icon,28)+'</div><div class="hero-label">Solde épargné</div><div class="hero-bal'+(bal<0?' neg':'')+'">'+money(bal)+'</div>'+(goal>0?'<div class="bar"><i style="width:'+pct.toFixed(2)+'%;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.9))"></i></div>':'')+'<div class="hero-sub">'+heroSub+'</div>'+deadlineHtml+'</div>'
+    '<div class="hero" style="background:'+heroBg+'"><div class="hero-icon" style="background:rgba(255,255,255,.16);color:'+heroIconInk+'">'+iconSvg(p.icon,28)+'</div><div class="hero-label">'+(exp?'Budget provisionné':'Solde épargné')+'</div><div class="hero-bal'+(bal<0?' neg':'')+'">'+money(bal)+'</div>'+(goal>0?'<div class="bar"><i style="width:'+pct.toFixed(2)+'%;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.9))"></i></div>':'')+'<div class="hero-sub">'+heroSub+'</div>'+deadlineHtml+'</div>'
+    +kindToggleHtml
     +challengeHtml
     +'<div class="stats-card"><div class="stats-title">Évolution du solde</div>'+chartSvg(p)+monthlyStats(p)+withdrawalsStats(p)+categoryBreakdown(p)+'</div>'
     +partHtml
@@ -2250,7 +2378,7 @@ let lastListScroll=0;
 function openDetail(id){currentProjectId=id;try{renderDetail();}catch(err){console.error(err);try{document.getElementById('dBody').innerHTML='<div class="stats-empty">Ce projet contient des données invalides et ne peut pas s\'afficher complètement. Exportez vos données puis contactez le support.</div>';}catch(e2){}}lastListScroll=window.scrollY||window.pageYOffset||0;document.getElementById('detailScreen').classList.add('open');document.getElementById('detailScreen').scrollTop=0;}
 function closeDetail(){document.getElementById('detailScreen').classList.remove('open');currentProjectId=null;renderList();requestAnimationFrame(()=>{window.scrollTo(0,lastListScroll||0);});}
 
-function openSheet(id){const b=document.getElementById('backdrop'),s=document.getElementById(id);if(b)b.classList.add('open');if(s)s.classList.add('open');}
+function openSheet(id){const b=document.getElementById('backdrop'),s=document.getElementById(id);if(b)b.classList.add('open');if(s){s.classList.add('open');s.scrollTop=0;}}
 function closeSheet(id){const s=document.getElementById(id);if(s)s.classList.remove('open');if(!document.querySelector('.sheet.open')&&!document.querySelector('.mini-sheet.open')){const b=document.getElementById('backdrop');if(b)b.classList.remove('open');}}
 function closeAllSheets(){document.querySelectorAll('.sheet.open').forEach(s=>s.classList.remove('open'));document.querySelectorAll('.mini-sheet.open').forEach(s=>s.classList.remove('open'));const b=document.getElementById('backdrop');if(b)b.classList.remove('open');}
 
@@ -2324,8 +2452,8 @@ function renderPayrollSheet(){
   else pList.innerHTML=activeProjects().map(p=>{
     const color=p.color||'#2E7D52';
     const iconBg=hexAlpha(color,dark?0.22:0.14),iconInk=dark?adjustColor(color,15):color;
-    const bal=balance(p);
-    return '<div class="project-alloc"><div class="pa-icon" style="background:'+iconBg+';color:'+iconInk+'">'+iconSvg(p.icon,18)+'</div><div class="pa-info"><div class="pa-name">'+esc(p.name)+'</div><div class="pa-bal">Solde actuel : '+money(bal)+'</div></div><input type="text" class="pa-input" data-project-id="'+p.id+'" value="" placeholder="0" inputmode="numeric"></div>';
+    const bal=balance(p),exp=isExpense(p);
+    return '<div class="project-alloc"><div class="pa-icon" style="background:'+iconBg+';color:'+iconInk+'">'+iconSvg(p.icon,18)+'</div><div class="pa-info"><div class="pa-name">'+esc(p.name)+'<span class="p-kind-tag '+(exp?'exp':'sav')+'">'+(exp?'Dépense':'Épargne')+'</span></div><div class="pa-bal">'+(exp?'Provisionné : ':'Solde actuel : ')+money(bal)+'</div></div><input type="text" class="pa-input" data-project-id="'+p.id+'" value="" placeholder="0" inputmode="numeric"></div>';
   }).join('');
   const ec=document.getElementById('emptyChargeLink');
   if(ec) ec.addEventListener('click',e=>{e.preventDefault();closeAllSheets();setTimeout(()=>openChargesSheet('charges'),300);});
@@ -2536,10 +2664,24 @@ function readChallengeFromForm(){
   const startDate=sds?new Date(sds+'T00:00:00').toISOString():(existingChallenge&&existingChallenge.startDate?existingChallenge.startDate:new Date().toISOString());
   return {mode,unit,total,base,increment:inc,name,startDate};
 }
+function renderProjectKindPicker(){
+  const pk=document.getElementById('pKindPicker');if(!pk)return;
+  pk.querySelectorAll('.kind-opt').forEach(b=>{
+    const on=b.dataset.k===projectKind;
+    b.classList.toggle('sel',on);
+    b.setAttribute('aria-checked',on?'true':'false');
+  });
+  const exp=projectKind==='expense';
+  const pn=document.getElementById('pName'),gl=document.getElementById('pGoalLbl'),cl=document.getElementById('pChallengeLbl');
+  if(pn)pn.placeholder=exp?'Ex : Scolarité du fils':'Ex : Acheter un terrain';
+  if(gl)gl.textContent=exp?'Budget à prévoir (FCFA)':'Objectif (FCFA)';
+  if(cl)cl.textContent=exp?'Plan de versements (défi)':'Défi d\'épargne';
+}
 function openProjectSheet(edit){
   projectEditMode=!!edit;
   if(edit){
     const p=getProject(currentProjectId);if(!p)return;
+    projectKind=isExpense(p)?'expense':'saving';
     document.getElementById('pName').value=p.name;
     document.getElementById('pGoal').value=p.goal?fmt(p.goal):'';
     document.getElementById('pDeadline').value=p.deadline?p.deadline.slice(0,10):'';
@@ -2550,13 +2692,15 @@ function openProjectSheet(edit){
     document.getElementById('sheetTitle').textContent='Modifier le projet';
     document.getElementById('saveProject').textContent='Enregistrer';
   } else {
+    projectKind=(homeKindFilter==='expense')?'expense':'saving';
     document.getElementById('pName').value='';document.getElementById('pGoal').value='';document.getElementById('pDeadline').value='';
     document.getElementById('pReminder').value='off';document.getElementById('pShared').classList.remove('on');
     document.getElementById('pShared').setAttribute('aria-checked','false');
-    selectedIcon='bag';selectedColor=PROJECT_COLORS[0];selectedPalette=0;existingChallenge=null;projectTagId=null;
+    selectedIcon=projectKind==='expense'?'calendar':'bag';selectedColor=PROJECT_COLORS[0];selectedPalette=findPaletteForIcon(selectedIcon);existingChallenge=null;projectTagId=null;
     document.getElementById('sheetTitle').textContent='Nouveau projet';
     document.getElementById('saveProject').textContent='Créer le projet';
   }
+  renderProjectKindPicker();
   setChallengeFieldsFromData(existingChallenge);
   renderColorGrid();renderIconTabs();renderIconGrid();renderProjectTagPicker();
   openSheet('projectSheet');
@@ -2568,6 +2712,7 @@ function openTxSheet(mode,txId){
   pendingMode=mode;pendingContributorId=null;pendingTxId=txId||null;pendingCategoryId=null;
   const sheet=document.getElementById('txSheet');
   const projForEdit=getProject(currentProjectId);
+  const expProj=isExpense(projForEdit);
   let editTx=null;
   if(pendingTxId&&projForEdit){editTx=projForEdit.transactions.find(x=>x.id===pendingTxId);}
   if(editTx){pendingMode=editTx.amount<0?'out':'in';pendingContributorId=editTx.contributorId||null;}
@@ -2575,18 +2720,18 @@ function openTxSheet(mode,txId){
   txLinked=!editTx||!!editTx.cashId;
   if(editTx&&editTx.categoryId&&catById(editTx.categoryId))pendingCategoryId=editTx.categoryId;
   sheet.classList.toggle('out',pendingMode==='out');
-  document.getElementById('txTitle').textContent=pendingTxId?'Modifier le mouvement':(pendingMode==='in'?"Ajouter de l'argent":"Retirer de l'argent");
+  document.getElementById('txTitle').textContent=pendingTxId?'Modifier le mouvement':(pendingMode==='in'?(expProj?"Provisionner la dépense":"Ajouter de l'argent"):(expProj?"Payer une tranche":"Retirer de l'argent"));
   document.getElementById('txAmount').value=editTx?fmt(Math.abs(editTx.amount)):'';
   document.getElementById('txNote').value=editTx?(editTx.note||''):'';
   document.getElementById('txDate').value=editTx&&editTx.date&&!isNaN(new Date(editTx.date))?(new Date(editTx.date).getFullYear()+'-'+String(new Date(editTx.date).getMonth()+1).padStart(2,'0')+'-'+String(new Date(editTx.date).getDate()).padStart(2,'0')):todayStr();
-  document.getElementById('saveTx').textContent=pendingTxId?'Enregistrer':(pendingMode==='in'?'Ajouter au projet':'Retirer du projet');
+  document.getElementById('saveTx').textContent=pendingTxId?'Enregistrer':(pendingMode==='in'?'Ajouter au projet':(expProj?'Enregistrer le paiement':'Retirer du projet'));
   const noteLbl=document.querySelector('#txSheet label[for="txNote"]');
   if(noteLbl){
-    if(pendingMode==='out'&&!pendingTxId){noteLbl.textContent='Motif (obligatoire)';}
+    if(pendingMode==='out'&&!pendingTxId){noteLbl.textContent=expProj?'Libellé du paiement (obligatoire)':'Motif (obligatoire)';}
     else{noteLbl.textContent='Note (optionnel)';}
   }
   const notePh=document.getElementById('txNote');
-  if(notePh)notePh.placeholder=pendingMode==='out'&&!pendingTxId?'Ex : Achat du scooter':'Ex : Épargne du mois';
+  if(notePh)notePh.placeholder=pendingMode==='out'&&!pendingTxId?(expProj?'Ex : 1re tranche scolarité':'Ex : Achat du scooter'):(expProj?'Ex : Provision du mois':'Ex : Épargne du mois');
   document.getElementById('chips').innerHTML=CHIPS.map(v=>'<button type="button" class="chip" data-val="'+v+'">'+fmt(v)+'</button>').join('');
   const p=getProject(currentProjectId),field=document.getElementById('contribField');
   if(p&&p.shared&&p.participants.length>0){field.style.display='block';const selC=pendingContributorId&&p.participants.some(x=>x.id===pendingContributorId)?pendingContributorId:'';pendingContributorId=selC||null;document.getElementById('contribPicker').innerHTML='<button type="button" class="contrib-opt'+(selC===''?' sel':'')+'" data-cid="">Moi</button>'+p.participants.map(pa=>'<button type="button" class="contrib-opt'+(pa.id===selC?' sel':'')+'" data-cid="'+pa.id+'">'+esc(pa.name)+'</button>').join('');}
@@ -2971,7 +3116,7 @@ function showApp(){
   },80);
 }
 function animateTotalCounter(){
-  const target=totalSaved(),el=document.getElementById('totalSaved');
+  const target=headerMainAmount(),el=document.getElementById('totalSaved');
   if(!el) return;
   if(target===0||prefersReducedMotion()){el.textContent=money(target);return;}
   const dur=900,start=performance.now();
@@ -3004,7 +3149,7 @@ function checkReminders(){
     if(p.realized||!p.reminder||p.reminder==='off')return;
     const last=p.lastReminder||0;let interval=0;
     if(p.reminder==='daily')interval=86400000;else if(p.reminder==='weekly')interval=7*86400000;else if(p.reminder==='monthly')interval=30*86400000;
-    if(interval&&now-last>=interval){try{new Notification('Tirelire — '+p.name,{body:'Solde actuel : '+money(balance(p))+'. Pensez à épargner !',tag:'tirelire-'+p.id});}catch(e){}p.lastReminder=now;changed=true;}
+    if(interval&&now-last>=interval){try{new Notification('Tirelire — '+p.name,{body:(isExpense(p)?'Provision actuelle : ':'Solde actuel : ')+money(balance(p))+(isExpense(p)?'. Pensez à provisionner cette dépense !':'. Pensez à épargner !'),tag:'tirelire-'+p.id});}catch(e){}p.lastReminder=now;changed=true;}
   });
   if(changed)save();
 }
@@ -3065,20 +3210,21 @@ function buildExportObject(){
 function exportCSV(){
   state.settings.lastExport=Date.now();save();
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-  let csv='﻿Projet,Couleur,Date,Type,Montant,Note,Participant,Catégorie,Transfert,Statut du projet,Tag\n';
+  let csv='﻿Projet,Nature,Couleur,Date,Type,Montant,Note,Participant,Catégorie,Transfert,Statut du projet,Tag\n';
   state.projects.forEach(p=>{p.transactions.forEach(t=>{
     const pa=p.participants.find(x=>x.id===t.contributorId);
     const d=new Date(t.date);
     let type=t.amount>0?'Dépôt':'Retrait';
     if(t.transferId)type=t.amount>0?'Transfert reçu':'Transfert envoyé';
-    else if(t.realization)type=t.categoryId==='reliquat'?'Reliquat libéré':'Réalisation';
-    csv+=[q(p.name),p.color||'',isNaN(d)?'':d.toISOString().slice(0,10),type,t.amount,q(t.note||''),q(pa?pa.name:''),q(catLabelOf(t.categoryId)),q(t.transferName||''),p.realized?'Réalisé':'En cours',q(tagNameOf(p))].join(',')+'\n';
+    else if(t.realization)type=t.categoryId==='reliquat'?'Reliquat libéré':(isExpense(p)?'Dépense soldée':'Réalisation');
+    const st=p.realized?(isExpense(p)?'Soldé':'Réalisé'):'En cours';
+    csv+=[q(p.name),q(projectKindLabel(p)),p.color||'',isNaN(d)?'':d.toISOString().slice(0,10),type,t.amount,q(t.note||''),q(pa?pa.name:''),q(catLabelOf(t.categoryId)),q(t.transferName||''),st,q(tagNameOf(p))].join(',')+'\n';
   });});
   state.cash.filter(e=>e.kind!=='project'||!e.txId).slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(e=>{
     const d=new Date(e.date);
     const type=e.kind==='in'?'Entrée de caisse':(e.kind==='spend'?'Dépense de caisse':(e.kind==='charge'?'Charge payée':'Retour de projet supprimé'));
     const cat=e.kind==='in'?((sourceById(e.source)||{}).name||''):catLabelOf(e.categoryId);
-    csv+=[q('(Caisse)'),'',isNaN(d)?'':d.toISOString().slice(0,10),type,e.amount,q(e.note||''),q(''),q(cat),q(e.ref||''),'',''].join(',')+'\n';
+    csv+=[q('(Caisse)'),q(''),'',isNaN(d)?'':d.toISOString().slice(0,10),type,e.amount,q(e.note||''),q(''),q(cat),q(e.ref||''),'',''].join(',')+'\n';
   });
   download('tirelire-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');
 }
@@ -3260,6 +3406,8 @@ function renderTabs(){
   tabs.style.display=state.projects.length===0?'none':'flex';
   document.getElementById('tabCountActive').textContent=activeProjects().length;
   document.getElementById('tabCountDone').textContent=doneProjects().length;
+  const tdl=document.getElementById('tabDoneLabel');
+  if(tdl)tdl.textContent=hasExpenseProjects()?'Réalisés / Soldés':'Réalisés';
   tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===homeTab;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on?'true':'false');});
   const done=homeTab==='done';
   const pc=document.getElementById('payrollCard');if(pc)pc.style.display=done?'none':'';
@@ -3268,32 +3416,54 @@ function renderTabs(){
   const fab=document.getElementById('fabNew');if(fab)fab.style.display=done?'none':'';
 }
 function renderDoneList(list,empty,head){
-  const done=doneProjects().slice().sort((a,b)=>new Date(b.realized.date)-new Date(a.realized.date));
-  document.getElementById('listHeadTitle').textContent='Projets réalisés';
-  if(!done.length){
-    setEmptyTexts('Aucun projet réalisé','Quand un projet est payé ou acheté, appuyez sur « Réaliser le projet » : il sera conservé ici avec son historique.');
+  const doneAll=doneProjects().slice().sort((a,b)=>new Date(b.realized.date)-new Date(a.realized.date));
+  document.getElementById('listHeadTitle').textContent=hasExpenseProjects()?'Projets réalisés & soldés':'Projets réalisés';
+  if(!doneAll.length){
+    renderKindFilter([]);
+    setEmptyTexts('Aucun projet clôturé','Quand un projet ou une dépense prévue est payé, appuyez sur « Réaliser / Solder » : il sera conservé ici avec son historique.');
     list.innerHTML='';empty.style.display='block';head.style.display='none';return;
   }
-  empty.style.display='none';head.style.display='flex';
+  const done=renderKindFilter(doneAll);
+  head.style.display='flex';
+  if(!done.length){
+    setEmptyTexts(homeKindFilter==='expense'?'Aucune dépense soldée':'Aucun projet d\'épargne réalisé','Changez de filtre ci-dessus pour voir les autres projets clôturés.');
+    list.innerHTML='';empty.style.display='block';return;
+  }
+  empty.style.display='none';
   const dark=isDark();
-  const totalSpent=done.reduce((s,p)=>s+(Number(p.realized.spent)||0),0);
-  let html='<div class="paies-summary" style="margin-bottom:16px"><div class="ps-row"><span>Projets réalisés</span><strong>'+done.length+'</strong></div><div class="ps-row"><span>Total dépensé</span><strong>'+money(totalSpent)+'</strong></div></div>';
+  const totalSavSpent=done.filter(p=>!isExpense(p)).reduce((s,p)=>s+(Number(p.realized.spent)||0),0);
+  const totalExpSpent=done.filter(p=>isExpense(p)).reduce((s,p)=>s+(Number(p.realized.spent)||0),0);
+  const totalSpent=totalSavSpent+totalExpSpent;
+  let sumRows='<div class="ps-row"><span>'+(homeKindFilter==='expense'?'Dépenses soldées':(homeKindFilter==='saving'?'Projets réalisés':'Projets clôturés'))+'</span><strong>'+done.length+'</strong></div>';
+  if(totalSavSpent>0&&totalExpSpent>0){
+    sumRows+='<div class="ps-row"><span>Acquisitions réalisées</span><strong>'+money(totalSavSpent)+'</strong></div>';
+    sumRows+='<div class="ps-row"><span>Dépenses soldées</span><strong>'+money(totalExpSpent)+'</strong></div>';
+  }
+  sumRows+='<div class="ps-row"><span>Total payé</span><strong>'+money(totalSpent)+'</strong></div>';
+  let html='<div class="paies-summary" style="margin-bottom:16px">'+sumRows+'</div>';
   html+=done.map(p=>{
-    const color=p.color||'#2E7D52',r=p.realized;
+    const color=p.color||'#2E7D52',r=p.realized,exp=isExpense(p);
     const iconBg=hexAlpha(color,dark?0.22:0.14),iconInk=dark?adjustColor(color,15):color;
     const d=new Date(r.date),dur=durationLabel(Math.max(0,d-new Date(p.created)));
     const dateStr=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-    return '<div class="project" data-id="'+p.id+'"><div class="p-icon" style="background:'+iconBg+';color:'+iconInk+'">'+iconSvg(p.icon,24)+'<div class="badge">'+CHECK_SVG+'</div></div><div class="p-main"><div class="p-row"><span class="p-name">'+esc(p.name)+'</span><span class="p-bal" style="color:'+(dark?adjustColor(color,20):color)+'">'+money(r.spent)+'</span></div><div class="p-sub">Réalisé le '+dateStr+' · en '+esc(dur)+'</div></div></div>';
+    return '<div class="project" data-id="'+p.id+'"><div class="p-icon" style="background:'+iconBg+';color:'+iconInk+'">'+iconSvg(p.icon,24)+'<div class="badge">'+CHECK_SVG+'</div></div><div class="p-main"><div class="p-row"><span class="p-row-l"><span class="p-name">'+esc(p.name)+'</span>'+(exp?'<span class="p-kind-tag exp">Dépense</span>':'')+'</span><span class="p-bal" style="color:'+(dark?adjustColor(color,20):color)+'">'+money(r.spent)+'</span></div><div class="p-sub">'+(exp?'Soldé le ':'Réalisé le ')+dateStr+' · en '+esc(dur)+'</div></div></div>';
   }).join('');
   list.innerHTML=html;
 }
 function setDetailMode(p){
-  const real=!!p.realized,bal=balance(p),goal=Number(p.goal)||0;
+  const real=!!p.realized,bal=balance(p),goal=Number(p.goal)||0,exp=isExpense(p);
   const show=(id,v)=>{const e=document.getElementById(id);if(e)e.style.display=v?'':'none';};
   show('editBtn',!real);show('btnAdd',!real);show('btnRemove',!real);
   show('btnRealize',!real&&bal>0);show('btnReopen',real);
   show('btnTransfer',!real&&bal>0&&activeProjects().length>1);
-  const r=document.getElementById('btnRealize');if(r)r.classList.toggle('ready',goal>0&&bal>=goal);
+  const r=document.getElementById('btnRealize');
+  if(r){
+    r.classList.toggle('ready',goal>0&&bal>=goal);
+    const svg=r.querySelector('svg');
+    r.innerHTML=(svg?svg.outerHTML:'')+(exp?'Solder / Payer la dépense':'Réaliser le projet');
+  }
+  const rem=document.getElementById('btnRemove');
+  if(rem)rem.textContent=exp?'Payer une tranche':'Retirer';
 }
 function reachedGoalDate(p){
   const goal=Number(p.goal)||0;if(goal<=0)return null;
@@ -3305,10 +3475,11 @@ function reachedGoalDate(p){
 function txListReadOnly(p,color,dark){
   const txs=p.transactions.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
   if(!txs.length)return '<div class="empty-tx">Aucun mouvement.</div>';
+  const exp=isExpense(p);
   return '<div class="tx-list">'+txs.map(t=>{
     const isIn=t.amount>0,d=new Date(t.date);
     const dateStr=isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
-    let label=t.note&&t.note.trim()?t.note:(isIn?'Dépôt':'Retrait');
+    let label=t.note&&t.note.trim()?t.note:(isIn?'Dépôt':(exp?'Paiement':'Retrait'));
     if(!isIn){const cl=catLabelOf(t.categoryId);if(cl&&cl!==label&&!t.transferId)label+=' · '+cl;}
     let partName='';
     if(t.contributorId){const pa=p.participants.find(x=>x.id===t.contributorId);if(pa)partName=' · '+pa.name;}
@@ -3318,7 +3489,7 @@ function txListReadOnly(p,color,dark){
   }).join('')+'</div>';
 }
 function renderRealizedDetail(p){
-  const r=p.realized,color=p.color||'#2E7D52',dark=isDark();
+  const r=p.realized,color=p.color||'#2E7D52',dark=isDark(),exp=isExpense(p);
   const created=new Date(p.created),done=new Date(r.date);
   const dur=Math.max(0,done-created);
   const goal=Number(p.goal)||0;
@@ -3329,29 +3500,43 @@ function renderRealizedDetail(p){
   const heroIconInk=dark?adjustColor(color,55):adjustColor(color,40);
   const row=(l,v)=>'<div class="info-row"><span>'+l+'</span><b>'+v+'</b></div>';
   let info='';
+  info+=row('Type',exp?'Dépense prévue (provision)':'Épargne / Acquisition');
   {const tg=tagById(p.tagId);if(tg)info+=row('Tag',esc(tg.name));}
   info+=row('Créé le',esc(fmtDateLong(created)));
-  info+=row('Réalisé le',esc(fmtDateLong(done)));
-  info+=row('Temps mis pour le réaliser',esc(durationLabel(dur)));
-  if(reach)info+=row('Objectif atteint après',esc(durationLabel(Math.max(0,reach-created))));
-  if(goal>0)info+=row('Objectif',money(goal));
+  info+=row(exp?'Soldé le':'Réalisé le',esc(fmtDateLong(done)));
+  info+=row(exp?'Temps de préparation':'Temps mis pour le réaliser',esc(durationLabel(dur)));
+  if(reach)info+=row(exp?'Budget atteint après':'Objectif atteint après',esc(durationLabel(Math.max(0,reach-created))));
+  if(goal>0)info+=row(exp?'Budget prévu':'Objectif',money(goal));
   info+=row('Montant payé',money(r.spent));
   if(r.released>0)info+=row('Reliquat libéré',money(r.released));
-  info+=row('Total épargné',money(totalIn));
+  info+=row(exp?'Total provisionné':'Total épargné',money(totalIn));
   info+=row('Nombre de versements',String(ins.length));
   if(r.note)info+=row('Note',esc(r.note));
+  const kindToggleHtml='<div class="kind-bar">'
+    +'<div class="kind-bar-lbl"><b>'+(exp?'Dépense prévue (provision)':'Épargne / Acquisition')+'</b><small>'+(exp?'Clôturée en tant que dépense réglée':'Clôturé en tant que projet d\'épargne')+'</small></div>'
+    +'<div class="kind-tog" role="group" aria-label="Basculer le type de projet">'
+      +'<button type="button" data-k="saving"'+(exp?'':' class="sel"')+' aria-pressed="'+(exp?'false':'true')+'">Épargne</button>'
+      +'<button type="button" data-k="expense"'+(exp?' class="sel"':'')+' aria-pressed="'+(exp?'true':'false')+'">Dépense</button>'
+    +'</div></div>';
   document.getElementById('dTitle').textContent=p.name;
   document.getElementById('dBody').innerHTML=
-    '<div class="hero" style="background:'+heroBg+'"><div class="hero-icon" style="background:rgba(255,255,255,.16);color:'+heroIconInk+'">'+iconSvg(p.icon,28)+'</div><div class="done-badge">'+CHECK_SVG+' Projet réalisé</div><div class="hero-label">Montant payé</div><div class="hero-bal">'+money(r.spent)+'</div><div class="hero-sub">Réalisé le '+esc(fmtDateLong(done))+'</div><div class="hero-deadline">en '+esc(durationLabel(dur))+'</div></div>'
+    '<div class="hero" style="background:'+heroBg+'"><div class="hero-icon" style="background:rgba(255,255,255,.16);color:'+heroIconInk+'">'+iconSvg(p.icon,28)+'</div><div class="done-badge">'+CHECK_SVG+' '+(exp?'Dépense soldée':'Projet réalisé')+'</div><div class="hero-label">Montant payé</div><div class="hero-bal">'+money(r.spent)+'</div><div class="hero-sub">'+(exp?'Soldé le ':'Réalisé le ')+esc(fmtDateLong(done))+'</div><div class="hero-deadline">en '+esc(durationLabel(dur))+'</div></div>'
+    +kindToggleHtml
     +'<div class="info-card">'+info+'</div>'
     +'<div class="stats-card"><div class="stats-title">Évolution du solde</div>'+chartSvg(p)+categoryBreakdown(p)+'</div>'
     +'<div class="tx-section-title">Historique</div>'+txListReadOnly(p,color,dark);
 }
 function openRealizeSheet(){
   const p=getProject(currentProjectId);if(!p||p.realized)return;
-  const bal=balance(p),goal=Number(p.goal)||0;
+  const bal=balance(p),goal=Number(p.goal)||0,exp=isExpense(p);
   if(bal<=0){showToast("Aucun montant disponible dans ce projet.");return;}
-  document.getElementById('rzRef').innerHTML='Projet « '+esc(p.name)+' » · solde disponible : <b>'+money(bal)+'</b>'+(goal>0?' · objectif '+money(goal):'');
+  document.getElementById('rzTitle').textContent=exp?'Solder la dépense':'Réaliser le projet';
+  document.getElementById('rzDateLbl').textContent=exp?'Date du règlement':'Date de la réalisation';
+  document.getElementById('rzNote').placeholder=exp?'Ex : Scolarité payée à l\'école':'Ex : Télé payée en magasin';
+  document.getElementById('saveRealize').textContent=exp?'Solder et clôturer':'Réaliser le projet';
+  const rw=document.getElementById('rzRecreateWrap'),rc=document.getElementById('rzRecreate');
+  if(rw&&rc){rw.style.display=exp?'flex':'none';rc.checked=false;}
+  document.getElementById('rzRef').innerHTML=(exp?'Dépense':'Projet')+' « '+esc(p.name)+' » · '+(exp?'provision disponible':'solde disponible')+' : <b>'+money(bal)+'</b>'+(goal>0?' · '+(exp?'budget ':'objectif ')+money(goal):'');
   document.getElementById('rzAmount').value=fmt(goal>0&&bal>=goal?goal:bal);
   document.getElementById('rzDate').value=todayStr();
   document.getElementById('rzNote').value='';
@@ -3360,10 +3545,10 @@ function openRealizeSheet(){
 }
 function updateRealizeSummary(){
   const p=getProject(currentProjectId);if(!p)return;
-  const bal=balance(p),amt=parseAmount(document.getElementById('rzAmount').value),rest=bal-amt;
-  let h='<div class="payroll-summary-row"><span class="lbl">Solde du projet</span><span class="val in">'+money(bal)+'</span></div>'
+  const bal=balance(p),amt=parseAmount(document.getElementById('rzAmount').value),rest=bal-amt,exp=isExpense(p);
+  let h='<div class="payroll-summary-row"><span class="lbl">'+(exp?'Budget provisionné':'Solde du projet')+'</span><span class="val in">'+money(bal)+'</span></div>'
     +'<div class="payroll-summary-row"><span class="lbl">Montant payé</span><span class="val out">−'+fmt(amt)+' FCFA</span></div>';
-  if(rest>0)h+='<div class="payroll-summary-row"><span class="lbl">Reliquat libéré</span><span class="val out">−'+fmt(rest)+' FCFA</span></div>';
+  if(rest>0)h+='<div class="payroll-summary-row"><span class="lbl">Reliquat reversé en caisse</span><span class="val out">−'+fmt(rest)+' FCFA</span></div>';
   h+='<div class="payroll-summary-total"><span>Solde final</span><span class="val'+(rest<0?' neg':'')+'">'+(rest<0?money(rest):money(0))+'</span></div>';
   document.getElementById('rzSummary').innerHTML=h;
   document.getElementById('rzWarning').innerHTML=rest<0?'<div class="payroll-warning">Le montant dépasse le solde de '+fmt(-rest)+' FCFA. Ajoutez d\'abord la différence au projet.</div>':'';
@@ -3371,20 +3556,24 @@ function updateRealizeSummary(){
 }
 async function saveRealize(){
   const p=getProject(currentProjectId);if(!p||p.realized)return;
-  const bal=balance(p),amt=parseAmount(document.getElementById('rzAmount').value);
+  const exp=isExpense(p),bal=balance(p),amt=parseAmount(document.getElementById('rzAmount').value);
   if(amt<=0||amt>bal)return;
   const note=document.getElementById('rzNote').value.trim();
   const dv=new Date(document.getElementById('rzDate').value+'T12:00:00');
   const when=isNaN(dv)?new Date().toISOString():dv.toISOString();
   const rest=bal-amt;
-  const r=await askModal({title:'Réaliser « '+p.name+' » ?',msg:'Montant payé : '+money(amt)+(rest>0?'\nReliquat libéré : '+money(rest):'')+'\n\nLe projet passera dans « Réalisés » en lecture seule.',okLabel:'Réaliser',okTone:'primary'});
+  const recreate=exp&&document.getElementById('rzRecreate')&&document.getElementById('rzRecreate').checked;
+  const r=await askModal({title:(exp?'Solder « ':'Réaliser « ')+p.name+' » ?',msg:'Montant payé : '+money(amt)+(rest>0?'\nReliquat reversé en caisse : '+money(rest):'')+(recreate?'\n\nUn nouveau projet identique à 0 FCFA sera créé pour la prochaine échéance.':'')+'\n\nLe projet passera dans « '+(hasExpenseProjects()?'Réalisés / Soldés':'Réalisés')+' » en lecture seule.',okLabel:exp?'Solder':'Réaliser',okTone:'primary'});
   if(!r||!r.ok)return;
-  p.transactions.push({id:uid(),amount:-amt,note:note||'Réalisation du projet',date:when,contributorId:null,payrollId:null,categoryId:'realisation',realization:true});
+  p.transactions.push({id:uid(),amount:-amt,note:note||(exp?'Règlement de la dépense':'Réalisation du projet'),date:when,contributorId:null,payrollId:null,categoryId:'realisation',realization:true});
   if(rest>0){const rt={id:uid(),amount:-rest,note:'Reliquat libéré',date:when,contributorId:null,payrollId:null,categoryId:'reliquat',realization:true};p.transactions.push(rt);linkTxToCash(p,rt);}
   p.realized={date:when,spent:amt,released:rest>0?rest:0,note};
+  if(recreate){
+    state.projects.unshift(normalizeProject({id:uid(),name:p.name,kind:'expense',icon:p.icon,color:p.color,goal:p.goal,deadline:null,reminder:p.reminder,shared:false,participants:[],challenge:null,transactions:[],tagId:p.tagId,created:Date.now()}));
+  }
   save();closeSheet('realizeSheet');closeDetail();
-  burstConfetti(80);buzz([30,40,80]);
-  showToast('🎉 « '+p.name+' » réalisé ! Retrouvez-le dans Réalisés.');
+  burstConfetti(exp?45:80);buzz([30,40,80]);
+  showToast((exp?'✅ « '+p.name+' » soldée !':'🎉 « '+p.name+' » réalisé !')+(recreate?' Prochaine échéance créée.':''));
 }
 async function reopenProject(){
   const p=getProject(currentProjectId);if(!p||!p.realized)return;
@@ -3665,13 +3854,13 @@ function quickAmountOk(){
 function openQuickView(id){
   const p=getProject(id);if(!p)return;
   quickProjectId=id;buzz(18);
-  const bal=balance(p),goal=Number(p.goal)||0,dark=isDark();
+  const exp=isExpense(p),bal=balance(p),goal=Number(p.goal)||0,dark=isDark();
   const color=p.color||'#2E7D52';
   const pct=goal>0?Math.min(100,Math.max(0,bal/goal*100)):0;
   const remain=goal>0?Math.max(goal-bal,0):0;
   const tg=tagById(p.tagId);
   const cells=[];
-  cells.push(['Objectif',goal>0?money(goal):'Non défini']);
+  cells.push([exp?'Budget':'Objectif',goal>0?money(goal):'Non défini']);
   cells.push(['Reste',goal>0?(remain>0?money(remain):'Atteint ✓'):'—']);
   if(p.deadline){
     const dd=new Date(p.deadline);
@@ -3683,13 +3872,18 @@ function openQuickView(id){
   if(p.shared)cells.push(['Cagnotte','Partagée']);
   const real=!!p.realized;
   const ink=dark?adjustColor(color,25):color;
-  let h='<div class="qv-top"><div class="qv-ico" style="background:'+hexAlpha(color,dark?0.22:0.14)+';color:'+ink+'">'+iconSvg(p.icon,26)+'</div><div><h2>'+esc(p.name)+'</h2>'+(tg?'<div class="qv-tag">'+esc(tg.name)+'</div>':'')+'</div></div>';
+  let h='<div class="qv-top"><div class="qv-ico" style="background:'+hexAlpha(color,dark?0.22:0.14)+';color:'+ink+'">'+iconSvg(p.icon,26)+'</div><div><h2>'+esc(p.name)+'</h2><div class="qv-tag">'+projectKindLabel(p)+(tg?' · '+esc(tg.name):'')+'</div></div></div>';
   h+='<div class="qv-bal" style="color:'+(bal<0?'var(--danger)':ink)+'">'+fmt(bal)+'<small>FCFA</small></div>';
-  if(goal>0)h+='<div class="qv-bar"><i style="width:'+pct.toFixed(1)+'%;background:linear-gradient(90deg,'+color+','+adjustColor(color,25)+')"></i></div><div class="qv-pct"><span>'+pct.toFixed(0)+'% de l\'objectif</span>'+(real?'<span>Réalisé</span>':'')+'</div>';
+  if(goal>0)h+='<div class="qv-bar"><i style="width:'+pct.toFixed(1)+'%;background:linear-gradient(90deg,'+color+','+adjustColor(color,25)+')"></i></div><div class="qv-pct"><span>'+pct.toFixed(0)+'% '+(exp?'du budget':'de l\'objectif')+'</span>'+(real?'<span>'+(exp?'Soldé':'Réalisé')+'</span>':'')+'</div>';
   h+='<div class="qv-grid">'+cells.map(c=>'<div class="qv-cell"><small>'+c[0]+'</small><b>'+esc(c[1])+'</b></div>').join('')+'</div>';
-  if(!real)h+='<div class="qv-add"><h4>Ajouter de l\'argent depuis la caisse</h4><div class="amount-wrap"><input id="qvAmount" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span>FCFA</span></div><div class="qv-hint" id="qvHint"></div><button class="btn-primary btn-block" id="qvSave" disabled>Ajouter au projet</button></div>';
+  if(!real){
+    h+='<div class="qv-kind"><span>Type de projet</span><div class="kind-tog" id="qvKindTog" role="group" aria-label="Basculer le type de projet"><button type="button" data-k="saving"'+(exp?'':' class="sel"')+'>Épargne</button><button type="button" data-k="expense"'+(exp?' class="sel"':'')+'>Dépense</button></div></div>';
+    h+='<div class="qv-add"><h4>'+(exp?'Provisionner depuis la caisse':'Ajouter de l\'argent depuis la caisse')+'</h4><div class="amount-wrap"><input id="qvAmount" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span>FCFA</span></div><div class="qv-hint" id="qvHint"></div><button class="btn-primary btn-block" id="qvSave" disabled>Ajouter au projet</button></div>';
+  }
   h+='<div class="qv-row"><button type="button" id="qvOpen">Ouvrir</button>'+(real?'':'<button type="button" id="qvEdit">Modifier</button>')+'</div>';
   document.getElementById('quickBody').innerHTML=h;
+  const qkt=document.getElementById('qvKindTog');
+  if(qkt)qkt.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;setProjectKind(id,b.dataset.k);openQuickView(id);});
   const inp=document.getElementById('qvAmount');
   if(inp){inp.addEventListener('input',quickAmountOk);quickAmountOk();}
   const sv=document.getElementById('qvSave');if(sv)sv.addEventListener('click',quickAddMoney);
@@ -3759,7 +3953,7 @@ function initLongPress(){
 /* ═══════ v3.0 : NOUVEAUTÉS, À PROPOS, SPLASH À LA REPRISE ═══════ */
 const APP_VERSION='4.6';
 const CHANGELOG=[
- {v:'4.6',t:'Réglages, biométrie & expérience mobile',i:[['n','Réglages réorganisés en 5 onglets thématiques (Général, Tags, Sécurité, Rappels, Données) avec icônes SVG'],['n','Délai avant verrouillage réglable (immédiat, 30 sec, 1 min, 5 min, 15 min ou au démarrage) pour le PIN et la biométrie'],['n','Version Android : empreinte digitale native, widgets d\'écran d\'accueil, export PDF natif et masquage du bouton Installer'],['n','Relevé PDF entièrement redessiné en couleur (A4) avec indicateurs, répartition et barres de progression'],['f','Accueil en une vue compacte : barre de recherche dégagée et widgets entiers avec barres proportionnelles'],['f','Widget Ajout rapide : le clavier virtuel recouvre les boutons de l\'accueil au lieu de rétrécir les icônes'],['f','Onglet Tags sur fond pastel, bouton Restaurer pleine largeur et boutons GitHub, YouTube et Nouveautés colorés dans À propos']]},
+ {v:'4.6',t:'Épargne vs Dépenses prévues, réglages & mobile',i:[['n','Distinction Épargne (acquisition, capital) vs Dépense prévue (scolarité, facture) avec bascule en 1 appui sur chaque projet et filtres dédiés'],['n','Suivi séparé de l\'épargne nette et des provisions dépenses dans l\'accueil, les widgets, les paiements par tranches et le relevé PDF/CSV'],['n','Option « Prévoir la prochaine échéance » lors du règlement d\'une dépense prévue, et synchronisation avec les projets partagés Supabase'],['n','Réglages réorganisés en 5 onglets thématiques (Général, Tags, Sécurité, Rappels, Données) avec icônes SVG'],['n','Délai avant verrouillage réglable (immédiat, 30 sec, 1 min, 5 min, 15 min ou au démarrage) pour le PIN et la biométrie'],['n','Version Android : empreinte digitale native, widgets d\'écran d\'accueil, export PDF natif et masquage du bouton Installer'],['n','Relevé PDF entièrement redessiné en couleur (A4) avec indicateurs, répartition et barres de progression'],['f','Accueil en une vue compacte : barre de recherche dégagée et widgets entiers avec barres proportionnelles'],['f','Widget Ajout rapide : le clavier virtuel recouvre les boutons de l\'accueil au lieu de rétrécir les icônes'],['f','Onglet Tags sur fond pastel, bouton Restaurer pleine largeur et boutons GitHub, YouTube et Nouveautés colorés dans À propos']]},
  {v:'4.5',t:'Rappels & relevé',i:[['n','Jour d\'échéance sur chaque charge (« le 5 de chaque mois »)'],['n','Rappel de début de mois : bannière + pastille sur « Gérer la paie » quand la paie du mois n\'est pas répartie ou qu\'une charge arrive à échéance'],['n','Réglages : activer le rappel et choisir le jour (1 à 28), « Plus tard » ou « Ignorer ce mois »'],['n','Relevé PDF (impression) et CSV par période : ce mois, 3 mois, année, tout'],['f','Le CSV du relevé s\'ouvre directement dans Excel (séparateur point-virgule)']]},
   {v:'4.4',t:'Robustesse et sécurité',i:[['n','Alerte claire si l\'enregistrement échoue (stockage plein ou bloqué), avec export immédiat'],['n','Message d\'erreur avec export des données au lieu d\'un écran figé'],['n','Annuler après une suppression (projet, charge, paie, tag, mouvement, ligne de caisse)'],['n','Code PIN : blocage temporaire après 5 essais ratés'],['n','Protection renforcée du site (CSP) et icône Android adaptative'],['f','Droits de la base en ligne resserrés (script 04)']]},
   {v:'4.3',t:'Suivi des charges',i:[['n','Écran Charges : jauge du pourcentage de charges gérées avec la dernière paie, charges gérées et à gérer'],['n','Touchez une charge à gérer pour la régler en tenant compte de la caisse'],['n','Charge réglée partiellement (ex. 10 000 F au lieu de 25 000 F) : le reste à gérer reste affiché'],['n','Tuile Charges de l\'accueil : nombre de charges à gérer']]},
@@ -4035,21 +4229,29 @@ function renderWidgets(){
   const st=tagStats(act),ms=monthlySavings(),cash=cashBalance(),bars=wgMonthsBars();
   const diff=ms.cur-ms.prev;
   const done=doneProjects().length;
+  const hasExp=hasExpenseProjects(),netSav=totalNetSavings(),expProv=totalExpenseProvisions();
   const pct=Math.round(st.pct);
+  const actSav=act.filter(p=>!isExpense(p)).length,actExp=act.length-actSav;
+  const subStats=hasExp
+    ?('épargne nette · '+actSav+' ép. / '+actExp+' dép.'+(done?' · '+done+' clos':''))
+    :('épargnés · '+act.length+' projet'+(act.length>1?'s':'')+' en cours'+(done?' · '+done+' réalisé'+(done>1?'s':''):''));
+  const cell3=hasExp
+    ?'<div class="wg-cell"><small>Provisions</small><b>'+money(expProv)+'</b></div>'
+    :'<div class="wg-cell"><small>Objectifs</small><b>'+st.reached+'/'+st.withGoal+' atteints</b></div>';
   document.getElementById('wgStats').innerHTML=
    '<div class="wg-lbl">📊 Mes statistiques</div>'+
    '<div class="wg-top"><div class="wg-ring"><svg viewBox="0 0 86 86"><circle class="bg" cx="43" cy="43" r="36"/><circle class="fg" id="wgRing" cx="43" cy="43" r="36"/></svg><b>'+pct+'%</b></div>'+
-   '<div><div class="wg-big">'+fmt(totalSaved())+'<small>FCFA</small></div><div class="wg-sub">épargnés · '+act.length+' projet'+(act.length>1?'s':'')+' en cours'+(done?' · '+done+' réalisé'+(done>1?'s':''):'')+'</div></div></div>'+
+   '<div><div class="wg-big">'+fmt(hasExp?netSav:totalSaved())+'<small>FCFA</small></div><div class="wg-sub">'+subStats+'</div></div></div>'+
    '<div class="wg-cells"><div class="wg-cell"><small>Caisse</small><b>'+money(cash)+'</b></div><div class="wg-cell"><small>Ce mois</small><b>'+money(ms.cur)+(ms.prev>0||ms.cur>0?' <span style="font-size:11px;opacity:.85">'+(diff>0?'▲':(diff<0?'▼':'='))+'</span>':'')+'</b></div>'+
-   '<div class="wg-cell"><small>Objectifs</small><b>'+st.reached+'/'+st.withGoal+' atteints</b></div><div class="wg-cell"><small>Reste</small><b>'+money(st.remain)+'</b></div></div>';
+   cell3+'<div class="wg-cell"><small>Reste</small><b>'+money(st.remain)+'</b></div></div>';
   requestAnimationFrame(()=>{const r=document.getElementById('wgRing');if(r)r.style.strokeDashoffset=String(226.2*(1-Math.min(100,Math.max(0,st.pct))/100));});
   // — Évolution sur 6 mois
-  const mx=Math.max(1,...bars.map(b=>b.v)),tot6=bars.reduce((a,b)=>a+b.v,0),best=bars.reduce((a,b)=>b.v>a.v?b:a,bars[0]);
+  const mx=Math.max(1,...bars.map(b=>b.v)),tot6=bars.reduce((a,b)=>a+b.v,0);
   const kfmt=v=>v>=1000?(Math.round(v/100)/10).toString().replace('.',',')+'k':String(v);
   document.getElementById('wgEvo').innerHTML=
-   '<div class="wg-lbl">📈 Épargne des 6 derniers mois</div>'+
+   '<div class="wg-lbl">📈 '+(hasExp?'Versements des 6 derniers mois':'Épargne des 6 derniers mois')+'</div>'+
    '<div class="wg-big" style="margin-top:8px;font-size:22px">'+fmt(tot6)+'<small>FCFA au total</small></div>'+
-   '<div class="wg-bars" aria-label="Épargne par mois">'+bars.map(b=>'<i class="'+(b.cur?'cur':'')+'" style="height:'+(b.v>0?Math.max(8,Math.round(b.v/mx*100)):6)+'%">'+(b.v>0?'<u>'+kfmt(b.v)+'</u>':'')+'<em>'+esc(b.l)+'</em></i>').join('')+'</div>';
+   '<div class="wg-bars" aria-label="Versements par mois">'+bars.map(b=>'<i class="'+(b.cur?'cur':'')+'" style="height:'+(b.v>0?Math.max(8,Math.round(b.v/mx*100)):6)+'%">'+(b.v>0?'<u>'+kfmt(b.v)+'</u>':'')+'<em>'+esc(b.l)+'</em></i>').join('')+'</div>';
   // — Caisse
   const cm=cashMonthStats();
   document.getElementById('wgCash').innerHTML=
@@ -4071,7 +4273,7 @@ function renderWidgets(){
   }
   // — Ajout rapide : on ne touche pas à ce que vous tapez
   const sel=document.getElementById('wgProj'),curP=sel.value;
-  sel.innerHTML=act.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
+  sel.innerHTML=act.map(p=>'<option value="'+p.id+'">'+(hasExp?(isExpense(p)?'[Dép.] ':'[Ép.] '):'')+esc(p.name)+'</option>').join('');
   if(curP&&act.some(p=>p.id===curP))sel.value=curP;
   document.getElementById('wgAdd').style.display=act.length?'':'none';
   wgAmtInput();
@@ -4494,12 +4696,14 @@ function srMatch(hay,toks){const h=srNrm(hay);return toks.every(t=>h.indexOf(t)>
 function srCollect(toks){
   const out={project:[],tag:[],tx:[],cash:[],charge:[],pay:[]};
   state.projects.forEach(p=>{
-    const tg=tagNameOf(p),bal=balance(p);
-    if(srMatch([p.name,tg,p.realized?'réalisé':'en cours',String(Number(p.goal)||0),fmt(Number(p.goal)||0),String(Math.round(bal)),fmt(bal)].join(' | '),toks))
+    const tg=tagNameOf(p),bal=balance(p),exp=isExpense(p);
+    const kindTxt=exp?'dépense prévue provision':'épargne acquisition';
+    const stTxt=p.realized?(exp?'soldé':'réalisé'):'en cours';
+    if(srMatch([p.name,tg,kindTxt,stTxt,String(Number(p.goal)||0),fmt(Number(p.goal)||0),String(Math.round(bal)),fmt(bal)].join(' | '),toks))
       out.project.push({p,tg,bal});
     (p.transactions||[]).forEach(t=>{
       const type=srTxType(t),cat=catLabelOf(t.categoryId),abs=Math.abs(Number(t.amount)||0);
-      if(srMatch([t.note,p.name,type,cat,t.transferName,srDateTxt(t.date),String(abs),fmt(abs),tg].join(' | '),toks))
+      if(srMatch([t.note,p.name,kindTxt,type,cat,t.transferName,srDateTxt(t.date),String(abs),fmt(abs),tg].join(' | '),toks))
         out.tx.push({p,t,type,cat,abs});
     });
   });
@@ -4518,7 +4722,7 @@ function srCollect(toks){
 const SR_GROUPS=[['project','Projets'],['tag','Tags'],['tx','Mouvements'],['cash','Caisse'],['charge','Charges'],['pay','Paies']];
 function srRow(kind,i,toks,o){
   let ico='',bg='',col='',t='',sub='',amt='',cls='',small='';
-  if(kind==='project'){const p=o.p,c=p.color||'#2E7D52';ico=iconSvg(p.icon,20);col=c;bg=c+'22';t=srHl(p.name,toks);sub=(p.realized?'Réalisé':'En cours')+(o.tg?' · '+srHl(o.tg,toks):'');amt=money(o.bal);small=(Number(p.goal)>0?Math.min(100,Math.round(o.bal/p.goal*100))+' % de '+fmt(p.goal):'');}
+  if(kind==='project'){const p=o.p,c=p.color||'#2E7D52',exp=isExpense(p);ico=iconSvg(p.icon,20);col=c;bg=c+'22';t=srHl(p.name,toks);sub=(exp?'Dépense prévue':'Épargne')+' · '+(p.realized?(exp?'Soldé':'Réalisé'):'En cours')+(o.tg?' · '+srHl(o.tg,toks):'');amt=money(o.bal);small=(Number(p.goal)>0?Math.min(100,Math.round(o.bal/p.goal*100))+' % de '+fmt(p.goal):'');}
   else if(kind==='tag'){const g=o.g;ico=iconSvg(g.icon,20);col=g.color;bg=g.color+'22';t=srHl(g.name,toks);sub=o.n+' projet'+(o.n>1?'s':'')+(o.act!==o.n?' · '+o.act+' en cours':'');}
   else if(kind==='tx'){const p=o.p,t0=o.t,c=p.color||'#2E7D52',out=t0.amount<0;ico=iconSvg(p.icon,20);col=c;bg=c+'22';t=srHl(t0.note||o.type,toks);sub=srHl(p.name,toks)+' · '+srDateShort(t0.date)+(o.cat?' · '+srHl(o.cat,toks):'');amt=(out?'−':'+')+fmt(o.abs);cls=out?' out':'';small=t0.note?o.type:'';}
   else if(kind==='cash'){const e=o.e,out=e.kind!=='in'&&e.kind!=='project'?true:(e.kind==='project'?Number(e.amount)<0:false);ico=iconSvg('wallet',20);col=out?'#DC2626':'#2E7D52';bg=out?'#DC262618':'#2E7D5222';t=srHl(e.note||o.kl,toks);sub=srHl(o.kl,toks)+(o.src?' · '+srHl(o.src,toks):'')+' · '+srDateShort(e.date);amt=(out?'−':'+')+fmt(o.abs);cls=out?' out':'';}
@@ -4761,11 +4965,13 @@ async function sharedPushOwned(){
   let cache={};try{cache=JSON.parse(localStorage.getItem(SH_PUSH)||'{}');}catch(e){}
   let dirty=false;
   for(const p of lp){
-    const amount=Math.max(0,Math.round(balance(p))),goal=Math.max(0,Math.round(Number(p.goal)||0)),real=!!p.realized;
-    const key=amount+'|'+goal+'|'+real;if(cache[p.cloud.id]===key)continue;
-    const body={owner_amount:amount,goal:goal};if(real)body.status='realized';
+    const amount=Math.max(0,Math.round(balance(p))),goal=Math.max(0,Math.round(Number(p.goal)||0)),real=!!p.realized,pk=isExpense(p)?'expense':'saving';
+    const key=amount+'|'+goal+'|'+real+'|'+pk;if(cache[p.cloud.id]===key)continue;
+    const body={owner_amount:amount,goal:goal,project_kind:pk};if(real)body.status='realized';
     try{
-      const r=await sb('/rest/v1/shared_projects?select=id&id=eq.'+p.cloud.id,{method:'PATCH',headers:{Prefer:'return=representation'},body});
+      let r;
+      try{r=await sb('/rest/v1/shared_projects?select=id&id=eq.'+p.cloud.id,{method:'PATCH',headers:{Prefer:'return=representation'},body});}
+      catch(e1){if(e1&&e1.status===400){delete body.project_kind;r=await sb('/rest/v1/shared_projects?select=id&id=eq.'+p.cloud.id,{method:'PATCH',headers:{Prefer:'return=representation'},body});}else throw e1;}
       if(Array.isArray(r.data)&&r.data.length){cache[p.cloud.id]=key;dirty=true;}
     }catch(e){if(e.code==='network')break;}
   }
@@ -4781,7 +4987,9 @@ function closeShared(){document.getElementById('sharedScreen').classList.remove(
 function shCard(row,owned){
   const color=row.color||'#2E7D52',amt=owned?shAmountOf(row):Math.max(0,Number(row.amount)||0),goal=Number(row.goal)||0,pct=shPct(amt,goal);
   const n=owned?(shCounts[row.id]||0):0;
-  return '<button type="button" class="sh-card" data-sh="'+(owned?'o':'j')+':'+esc(row.id)+'"><span class="sh-ic" style="background:'+hexAlpha(color,.14)+';color:'+color+'">'+iconSvg(row.icon||'bag',22)+'</span><span class="sh-mid"><span class="sh-top"><b>'+esc(row.title)+'</b>'+shStatusChip(row.status)+'</span><span class="sh-bar"><i style="width:'+pct+'%;background:'+color+'"></i></span><span class="sh-meta">'+fmt(amt)+(goal?' / '+fmt(goal):'')+' FCFA · '+pct+' %'+(owned?' · '+n+' participant'+(n>1?'s':''):' · par @'+esc(row.owner||'?'))+'</span>'+(owned&&shPending(row.id).length?'<span class="sh-pend">'+shPending(row.id).length+' versement'+(shPending(row.id).length>1?'s':'')+' à valider</span>':'')+'</span></button>';
+  const loc=owned?shLocalOf(row):null,isExp=(loc?isExpense(loc):row.project_kind==='expense');
+  const kChip=isExp?'<span class="p-kind-tag exp" style="margin-left:0">Dépense</span>':'';
+  return '<button type="button" class="sh-card" data-sh="'+(owned?'o':'j')+':'+esc(row.id)+'"><span class="sh-ic" style="background:'+hexAlpha(color,.14)+';color:'+color+'">'+iconSvg(row.icon||'bag',22)+'</span><span class="sh-mid"><span class="sh-top"><b>'+esc(row.title)+'</b>'+kChip+shStatusChip(row.status)+'</span><span class="sh-bar"><i style="width:'+pct+'%;background:'+color+'"></i></span><span class="sh-meta">'+fmt(amt)+(goal?' / '+fmt(goal):'')+' FCFA · '+pct+' %'+(owned?' · '+n+' participant'+(n>1?'s':''):' · par @'+esc(row.owner||'?'))+'</span>'+(owned&&shPending(row.id).length?'<span class="sh-pend">'+shPending(row.id).length+' versement'+(shPending(row.id).length>1?'s':'')+' à valider</span>':'')+'</span></button>';
 }
 function shRender(){
   const b=document.getElementById('shBody');if(!b)return;
@@ -4901,9 +5109,14 @@ async function shSubmit(){
     }else{p=getProject(document.getElementById('shfProj').value);if(!p)return shFormMsg('Choisissez un projet.','err');}
     if(!(Number(p.goal)>0))return shFormMsg('Ce projet n\'a pas d\'objectif chiffré : modifiez-le d\'abord (un objectif est nécessaire pour la page publique).','err');
     shFormMsg('Création du lien…');
-    const body={owner_id:cloudSess.user.id,slug,title,description:desc,goal:Math.round(p.goal),owner_amount:Math.max(0,Math.round(balance(p))),icon:p.icon,color:p.color,momo:mo.out,is_public:pub,status:p.realized?'realized':'active'};
+    const body={owner_id:cloudSess.user.id,slug,title,description:desc,goal:Math.round(p.goal),owner_amount:Math.max(0,Math.round(balance(p))),icon:p.icon,color:p.color,momo:mo.out,is_public:pub,status:p.realized?'realized':'active',project_kind:isExpense(p)?'expense':'saving'};
     let row;
-    try{const r=await sb('/rest/v1/shared_projects?select=*',{method:'POST',headers:{Prefer:'return=representation'},body});row=r.data&&r.data[0];}
+    try{
+      let r;
+      try{r=await sb('/rest/v1/shared_projects?select=*',{method:'POST',headers:{Prefer:'return=representation'},body});}
+      catch(e1){if(e1&&e1.status===400){delete body.project_kind;r=await sb('/rest/v1/shared_projects?select=*',{method:'POST',headers:{Prefer:'return=representation'},body});}else throw e1;}
+      row=r.data&&r.data[0];
+    }
     catch(e){if(e.status===409){shSlugOk=false;throw cloudErr('http','Ce lien vient d\'être pris : choisissez-en un autre.');}throw e;}
     if(!row)throw cloudErr('http','Création impossible');
     if(created){p.shared=true;state.projects.unshift(p);}
@@ -4920,7 +5133,9 @@ function shOpenDetail(kind,id){
   const row=(kind==='o'?shOwned:shJoined).find(x=>x.id===id);if(!row)return;
   const body=document.getElementById('shDetailBody'),color=row.color||'#2E7D52';
   const owned=kind==='o',amt=owned?shAmountOf(row):Math.max(0,Number(row.amount)||0),goal=Number(row.goal)||0,pct=shPct(amt,goal);
-  let h='<div class="sh-dh"><span class="sh-ic big" style="background:'+hexAlpha(color,.14)+';color:'+color+'">'+iconSvg(row.icon||'bag',26)+'</span><div style="min-width:0;flex:1"><div class="sh-dt">'+esc(row.title)+'</div><div class="sh-ds">'+(owned?'Votre projet partagé':'Par @'+esc(row.owner||'?'))+' '+shStatusChip(row.status)+'</div></div></div>';
+  const loc=owned?shLocalOf(row):null,isExp=(loc?isExpense(loc):row.project_kind==='expense');
+  const kBadge=isExp?'<span class="p-kind-tag exp" style="margin-left:0">Dépense prévue</span>':'';
+  let h='<div class="sh-dh"><span class="sh-ic big" style="background:'+hexAlpha(color,.14)+';color:'+color+'">'+iconSvg(row.icon||'bag',26)+'</span><div style="min-width:0;flex:1"><div class="sh-dt">'+esc(row.title)+'</div><div class="sh-ds">'+(owned?'Votre projet partagé':'Par @'+esc(row.owner||'?'))+' '+kBadge+' '+shStatusChip(row.status)+'</div></div></div>';
   if(row.description)h+='<div class="sh-desc">'+esc(row.description)+'</div>';
   h+='<div class="sh-prog"><div class="sh-bar big"><i style="width:'+pct+'%;background:'+color+'"></i></div><div class="sh-pm"><b>'+fmt(amt)+' FCFA</b><span>'+pct+' %'+(goal?' · objectif '+fmt(goal):'')+'</span></div></div>';
   const link=shLink(row.slug);
@@ -5220,7 +5435,7 @@ function statData(p){
   const r=statRange(p),inR=d=>{const x=new Date(d);return !isNaN(x)&&(!r.from||x>=r.from);};
   const rows=[];
   state.projects.forEach(pr=>pr.transactions.forEach(t=>{if(!inR(t.date))return;
-    let type=t.amount>0?'Dépôt':'Retrait';if(t.transferId)type=t.amount>0?'Transfert reçu':'Transfert envoyé';else if(t.realization)type='Réalisation';
+    let type=t.amount>0?'Dépôt':'Retrait';if(t.transferId)type=t.amount>0?'Transfert reçu':'Transfert envoyé';else if(t.realization)type=isExpense(pr)?'Dépense soldée':'Réalisation';
     rows.push({date:new Date(t.date),scope:pr.name,type,amount:t.amount,note:t.note||''});}));
   state.cash.filter(e=>(e.kind!=='project'||!e.txId)&&inR(e.date)).forEach(e=>{
     const type=e.kind==='in'?'Entrée de caisse':(e.kind==='spend'?'Dépense de caisse':(e.kind==='charge'?'Charge payée':'Retour de projet'));
@@ -5228,12 +5443,13 @@ function statData(p){
     rows.push({date:new Date(e.date),scope:'Caisse',type,amount:e.amount,note:[cat,e.note].filter(Boolean).join(' · '),cash:e.kind});});
   rows.sort((a,b)=>a.date-b.date);
   const sum=k=>state.cash.filter(e=>e.kind===k&&inR(e.date)).reduce((a,e)=>a+(Number(e.amount)||0),0);
-  const dep=state.projects.reduce((a,pr)=>a+pr.transactions.filter(t=>inR(t.date)&&t.amount>0&&!t.transferId).reduce((b,t)=>b+t.amount,0),0);
-  return {r,rows,entrees:sum('in'),depenses:sum('spend'),charges:sum('charge'),depots:dep};
+  const depSaving=state.projects.filter(pr=>!isExpense(pr)).reduce((a,pr)=>a+pr.transactions.filter(t=>inR(t.date)&&t.amount>0&&!t.transferId).reduce((b,t)=>b+t.amount,0),0);
+  const depExpense=state.projects.filter(pr=>isExpense(pr)).reduce((a,pr)=>a+pr.transactions.filter(t=>inR(t.date)&&t.amount>0&&!t.transferId).reduce((b,t)=>b+t.amount,0),0);
+  return {r,rows,entrees:sum('in'),depenses:sum('spend'),charges:sum('charge'),depots:depSaving+depExpense,depSaving,depExpense};
 }
 function updateStatSum(){
   const d=statData(statPeriod);
-  document.getElementById('statSum').innerHTML='<b>'+esc(d.r.label)+'</b><br>'+d.rows.length+' opération'+(d.rows.length>1?'s':'')+' · Entrées '+money(d.entrees)+' · Charges payées '+money(d.charges)+' · Dépenses '+money(d.depenses)+' · Épargné '+money(d.depots);
+  document.getElementById('statSum').innerHTML='<b>'+esc(d.r.label)+'</b><br>'+d.rows.length+' opération'+(d.rows.length>1?'s':'')+' · Entrées '+money(d.entrees)+' · Charges payées '+money(d.charges)+' · Dépenses '+money(d.depenses)+(d.depExpense>0?' · Épargne nette '+money(d.depSaving)+' · Provisions '+money(d.depExpense):' · Épargné '+money(d.depots));
 }
 function openStatement(){
   statPeriod='month';
@@ -5246,7 +5462,7 @@ function statCSV(){
   const d=statData(statPeriod),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   let csv='\ufeffDate;Compte;Type;Montant (FCFA);Note\n';
   d.rows.forEach(r=>{csv+=[r.date.toISOString().slice(0,10),q(r.scope),q(r.type),Math.round(r.amount),q(r.note)].join(';')+'\n';});
-  csv+='\n'+q('Période')+';'+q(d.r.label)+'\n'+q('Entrées de caisse')+';'+Math.round(d.entrees)+'\n'+q('Charges payées')+';'+Math.round(d.charges)+'\n'+q('Dépenses')+';'+Math.round(d.depenses)+'\n'+q('Épargné dans les projets')+';'+Math.round(d.depots)+'\n';
+  csv+='\n'+q('Période')+';'+q(d.r.label)+'\n'+q('Entrées de caisse')+';'+Math.round(d.entrees)+'\n'+q('Charges payées')+';'+Math.round(d.charges)+'\n'+q('Dépenses')+';'+Math.round(d.depenses)+'\n'+q('Épargne nette (période)')+';'+Math.round(d.depSaving)+'\n'+q('Provisions dépenses (période)')+';'+Math.round(d.depExpense)+'\n';
   download('releve-tirelire-'+statPeriod+'-'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');
   showToast('Relevé CSV exporté');
 }
@@ -5256,24 +5472,27 @@ function statHTML(){
   const today=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   const ref='TL-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+statPeriod.toUpperCase();
   const cash=cashBalance();
-  const savedTotal=totalSaved();
+  const hasExp=hasExpenseProjects();
+  const netSavTotal=totalNetSavings(),expProvTotal=totalExpenseProvisions(),savedTotal=totalSaved();
   const netOps=d.rows.reduce((a,r)=>a+(Number(r.amount)||0),0);
 
-  // Barre de répartition des flux (entrées / épargne / charges / dépenses)
-  const fIn=Math.max(0,d.entrees),fDep=Math.max(0,d.depots),fChg=Math.max(0,d.charges),fExp=Math.max(0,d.depenses);
-  const fSum=Math.max(1,fIn+fDep+fChg+fExp);
+  // Barre de répartition des flux (entrées / épargne / provisions / charges / dépenses)
+  const fIn=Math.max(0,d.entrees),fSav=Math.max(0,d.depSaving),fPrv=Math.max(0,d.depExpense),fChg=Math.max(0,d.charges),fExp=Math.max(0,d.depenses);
+  const fSum=Math.max(1,fIn+fSav+fPrv+fChg+fExp);
   const fp=v=>Math.round(v/fSum*100);
   const flowBar='<div class="flow-wrap">'
    +'<div class="flow-title">Répartition des flux sur la période</div>'
    +'<div class="flow-bar">'
    +(fIn>0?'<span style="width:'+(fIn/fSum*100).toFixed(1)+'%;background:#059669"></span>':'')
-   +(fDep>0?'<span style="width:'+(fDep/fSum*100).toFixed(1)+'%;background:#123B27"></span>':'')
+   +(fSav>0?'<span style="width:'+(fSav/fSum*100).toFixed(1)+'%;background:#123B27"></span>':'')
+   +(fPrv>0?'<span style="width:'+(fPrv/fSum*100).toFixed(1)+'%;background:#F59E0B"></span>':'')
    +(fChg>0?'<span style="width:'+(fChg/fSum*100).toFixed(1)+'%;background:#D97706"></span>':'')
    +(fExp>0?'<span style="width:'+(fExp/fSum*100).toFixed(1)+'%;background:#DC2626"></span>':'')
    +'</div>'
    +'<div class="flow-leg">'
    +'<span><i style="background:#059669"></i>Entrées <b>'+fp(fIn)+'%</b></span>'
-   +'<span><i style="background:#123B27"></i>Épargne <b>'+fp(fDep)+'%</b></span>'
+   +'<span><i style="background:#123B27"></i>Épargne <b>'+fp(fSav)+'%</b></span>'
+   +(fPrv>0?'<span><i style="background:#F59E0B"></i>Provisions <b>'+fp(fPrv)+'%</b></span>':'')
    +'<span><i style="background:#D97706"></i>Charges <b>'+fp(fChg)+'%</b></span>'
    +'<span><i style="background:#DC2626"></i>Dépenses <b>'+fp(fExp)+'%</b></span>'
    +'</div></div>';
@@ -5283,7 +5502,7 @@ function statHTML(){
     if(/Dépôt/i.test(t))return 'b-dep';
     if(/Entrée/i.test(t))return 'b-in';
     if(/Charge/i.test(t))return 'b-chg';
-    if(/Réalisation/i.test(t))return 'b-done';
+    if(/Réalisation|soldée/i.test(t))return 'b-done';
     if(/Transfert/i.test(t))return 'b-trf';
     return 'b-out';
   };
@@ -5302,16 +5521,17 @@ function statHTML(){
      +'</tr>';
   }).join('')||'<tr><td colspan="5" class="empty">Aucune opération enregistrée sur cette période.</td></tr>';
 
-  // Lignes de projets avec vraie barre de progression (p.goal corrigé !)
+  // Lignes de projets avec distinction Épargne vs Dépense prévue
   const proj=state.projects.map(p=>{
-    const bal=balance(p);
+    const bal=balance(p),exp=isExpense(p);
     const goal=Number(p.goal)||0;
     const pct=goal>0?Math.min(100,Math.max(0,Math.round(bal/goal*100))):0;
     const rem=goal>0?Math.max(0,goal-bal):0;
     const col=p.color||'#2E7D52';
-    const stBadge=p.realized?'<span class="bdg b-done">Réalisé</span>':'<span class="bdg b-dep">En cours</span>';
+    const kBadge=exp?'<span class="bdg b-prv">Dépense</span>':'<span class="bdg b-dep">Épargne</span>';
+    const stBadge=p.realized?'<span class="bdg b-done">'+(exp?'Soldé':'Réalisé')+'</span>':'';
     return '<tr>'
-     +'<td class="sc"><span class="pdot" style="background:'+col+'"></span>'+esc(p.name)+' '+stBadge+'</td>'
+     +'<td class="sc"><span class="pdot" style="background:'+col+'"></span>'+esc(p.name)+' '+kBadge+(stBadge?' '+stBadge:'')+'</td>'
      +'<td class="pgcell">'+(goal>0?'<div class="pbar"><i style="width:'+pct+'%;background:'+col+'"></i></div><span class="ppct">'+pct+'%</span>':'<span class="muted">Libre</span>')+'</td>'
      +'<td class="n">'+fmt(bal)+' F</td>'
      +'<td class="n">'+(goal>0?fmt(goal)+' F':'—')+'</td>'
@@ -5320,6 +5540,9 @@ function statHTML(){
   }).join('');
 
   const pigSvg='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#BDE9CD" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.5A8.5 8.5 0 0 0 12 4H8a5 5 0 0 0-5 5v3.5A5 5 0 0 0 8 17.5h1v2a1.5 1.5 0 0 0 1.5 1.5h1A1.5 1.5 0 0 0 13 19.5v-2h3v2A1.5 1.5 0 0 0 17.5 21h1A1.5 1.5 0 0 0 20 19.5V16a8.4 8.4 0 0 0 .5-3.5Z"/><circle cx="16" cy="11" r="1.2" fill="#BDE9CD" stroke="none"/></svg>';
+  const projHeaderRight=hasExp
+    ?('Épargne nette : '+money(netSavTotal)+' · Provisions : '+money(expProvTotal))
+    :('Total épargné : '+money(savedTotal));
 
   return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Relevé Tirelire — '+esc(d.r.label)+'</title><style>'
    +'*{box-sizing:border-box;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}'
@@ -5351,7 +5574,7 @@ function statHTML(){
    +'.flow-bar span{display:block;height:100%;}'
    +'.flow-leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10.5px;color:#476052;}'
    +'.flow-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px;}'
-   +'.sec-h{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #123B27;}'
+   +'.sec-h{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;padding-bottom:5px;border-bottom:2px solid #123B27;gap:10px;flex-wrap:wrap;}'
    +'.sec-h h2{font-size:13px;margin:0;color:#123B27;text-transform:uppercase;letter-spacing:.5px;font-weight:800;}'
    +'.sec-h span{font-size:10.5px;color:#5B7466;font-weight:700;}'
    +'table{width:100%;border-collapse:collapse;font-size:11px;}'
@@ -5363,7 +5586,7 @@ function statHTML(){
    +'.dt{white-space:nowrap;color:#476052;font-weight:600;}.sc{font-weight:700;color:#14241B;}.nt{color:#5B7466;max-width:210px;}'
    +'.empty{text-align:center;color:#6B8074;padding:18px!important;font-style:italic;}'
    +'.bdg{display:inline-block;padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:700;white-space:nowrap;}'
-   +'.b-dep{background:#E6F4EC;color:#166534;}.b-in{background:#CCFBF1;color:#0F766E;}.b-chg{background:#FEF3C7;color:#B45309;}'
+   +'.b-dep{background:#E6F4EC;color:#166534;}.b-in{background:#CCFBF1;color:#0F766E;}.b-chg{background:#FEF3C7;color:#B45309;}.b-prv{background:#FFEDD5;color:#B45309;}'
    +'.b-out{background:#FEE2E2;color:#B91C1C;}.b-trf{background:#DBEAFE;color:#1D4ED8;}.b-done{background:#FEF9C3;color:#854D0E;}'
    +'.pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;}'
    +'.pgcell{min-width:125px;}.pbar{display:inline-block;width:78px;height:7px;background:#E4EDE7;border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:6px;}'
@@ -5378,13 +5601,13 @@ function statHTML(){
    +'<div class="content">'
    +'<div class="kpis">'
    +'<div class="kpi k-in"><small>Entrées</small><b>'+money(d.entrees)+'</b></div>'
-   +'<div class="kpi k-sav"><small>Épargné période</small><b>'+money(d.depots)+'</b></div>'
-   +'<div class="kpi k-chg"><small>Charges payées</small><b>'+money(d.charges)+'</b></div>'
-   +'<div class="kpi k-exp"><small>Dépenses</small><b>'+money(d.depenses)+'</b></div>'
+   +'<div class="kpi k-sav"><small>'+(hasExp?'Épargne nette':'Épargné période')+'</small><b>'+money(hasExp?d.depSaving:d.depots)+'</b></div>'
+   +(hasExp?'<div class="kpi k-chg"><small>Provisions</small><b>'+money(d.depExpense)+'</b></div>':'<div class="kpi k-chg"><small>Charges payées</small><b>'+money(d.charges)+'</b></div>')
+   +'<div class="kpi k-exp"><small>'+(hasExp?'Dépenses + charges':'Dépenses')+'</small><b>'+money(hasExp?(d.depenses+d.charges):d.depenses)+'</b></div>'
    +'<div class="kpi k-csh"><small>Caisse actuelle</small><b>'+money(cash)+'</b></div>'
    +'</div>'
    +flowBar
-   +(proj?'<div class="sec-h"><h2>Situation des projets</h2><span>Total épargné : '+money(savedTotal)+'</span></div><table><thead><tr><th>Projet</th><th>Progression</th><th class="n">Épargné</th><th class="n">Objectif</th><th class="n">Reste</th></tr></thead><tbody>'+proj+'</tbody></table>':'')
+   +(proj?'<div class="sec-h"><h2>Situation des projets</h2><span>'+projHeaderRight+'</span></div><table><thead><tr><th>Projet</th><th>Progression</th><th class="n">Solde</th><th class="n">Objectif</th><th class="n">Reste</th></tr></thead><tbody>'+proj+'</tbody></table>':'')
    +'<div class="sec-h"><h2>Historique des opérations</h2><span>'+d.rows.length+' opération'+(d.rows.length>1?'s':'')+'</span></div>'
    +'<table><thead><tr><th>Date</th><th>Compte</th><th>Type</th><th>Note</th><th class="n">Montant</th></tr></thead><tbody>'+tr+'</tbody>'
    +(d.rows.length?'<tfoot><tr class="totrow"><td colspan="4">Solde net des opérations affichées</td><td class="n '+(netOps>=0?'pos':'neg')+'">'+(netOps>0?'+':'')+fmt(netOps)+' F</td></tr></tfoot>':'')
@@ -5441,21 +5664,26 @@ function fixTags(){
   });
 }
 function projectCardHtml(p,dark,showTag,k){
-  const bal=balance(p),goal=Number(p.goal)||0;
+  const exp=isExpense(p),bal=balance(p),goal=Number(p.goal)||0;
   const pct=goal>0?Math.min(100,Math.max(0,(bal/goal)*100)):0;
   const done=goal>0&&bal>=goal,remain=goal>0?Math.max(goal-bal,0):0;
   const color=p.color||'#2E7D52';
   const iconBg=hexAlpha(color,dark?0.22:0.14);
   const iconInk=dark?adjustColor(color,15):color;
   const barBg='linear-gradient(90deg,'+color+','+adjustColor(color,25)+')';
-  let sub=goal>0?(done?'Objectif atteint · prêt à réaliser':fmt(remain)+' FCFA restants'):'Aucun objectif défini';
+  let sub=goal>0?(done?(exp?'Budget atteint · prêt à payer':'Objectif atteint · prêt à réaliser'):fmt(remain)+' FCFA restants'):(exp?'Provision libre':'Aucun objectif défini');
+  if(exp&&p.deadline&&!done){
+    const dd=new Date(p.deadline);
+    if(!isNaN(dd)){const days=Math.ceil((dd-Date.now())/86400000);sub+=(days>0?' · dans '+days+' j':(days===0?' · aujourd\'hui':' · échéance passée'));}
+  }
   if(showTag){const tg=tagById(p.tagId);if(tg)sub+=' · '+esc(tg.name);}
-  return '<div class="project" data-id="'+p.id+'"'+(k!=null?' style="--k:'+k+'"':'')+'><div class="p-icon" style="background:'+iconBg+';color:'+iconInk+'">'+iconSvg(p.icon,24)+(p.shared?'<div class="badge">'+iconSvg('heart',9)+'</div>':'')+'</div><div class="p-main"><div class="p-row"><span class="p-name">'+esc(p.name)+'</span><span class="p-bal'+(bal<0?' neg':'')+'" style="color:'+(bal<0?'var(--danger)':(dark?adjustColor(color,20):color))+'">'+money(bal)+'</span></div>'+(goal>0?'<div class="bar"><i style="width:'+pct.toFixed(2)+'%;background:'+barBg+'"></i></div>':'')+'<div class="p-sub'+(done?' done':'')+'" style="'+(done?'color:'+(dark?adjustColor(color,30):color):'')+'">'+sub+'</div></div></div>';
+  const kBadge=exp?'<span class="p-kind-tag exp">Dépense</span>':'';
+  return '<div class="project" data-id="'+p.id+'"'+(k!=null?' style="--k:'+k+'"':'')+'><div class="p-icon" style="background:'+iconBg+';color:'+iconInk+'">'+iconSvg(p.icon,24)+(p.shared?'<div class="badge">'+iconSvg('heart',9)+'</div>':'')+'</div><div class="p-main"><div class="p-row"><span class="p-row-l"><span class="p-name">'+esc(p.name)+'</span>'+kBadge+'</span><span class="p-bal'+(bal<0?' neg':'')+'" style="color:'+(bal<0?'var(--danger)':(dark?adjustColor(color,20):color))+'">'+money(bal)+'</span></div>'+(goal>0?'<div class="bar"><i style="width:'+pct.toFixed(2)+'%;background:'+barBg+'"></i></div>':'')+'<div class="p-sub'+(done?' done':'')+'" style="'+(done?'color:'+(dark?adjustColor(color,30):color):'')+'">'+sub+'</div></div></div>';
 }
 function tagStats(list){
-  let bal=0,goalSum=0,balGoal=0,reached=0,withGoal=0;
-  list.forEach(p=>{const b=balance(p),g=Number(p.goal)||0;bal+=b;if(g>0){withGoal++;goalSum+=g;balGoal+=Math.min(Math.max(b,0),g);if(b>=g)reached++;}});
-  return {count:list.length,bal,goalSum,withGoal,reached,pct:goalSum>0?(balGoal/goalSum)*100:0,remain:goalSum>0?Math.max(goalSum-balGoal,0):0};
+  let bal=0,goalSum=0,balGoal=0,reached=0,withGoal=0,savBal=0,expBal=0;
+  list.forEach(p=>{const b=balance(p),g=Number(p.goal)||0;bal+=b;if(isExpense(p))expBal+=b;else savBal+=b;if(g>0){withGoal++;goalSum+=g;balGoal+=Math.min(Math.max(b,0),g);if(b>=g)reached++;}});
+  return {count:list.length,bal,savBal,expBal,goalSum,withGoal,reached,pct:goalSum>0?(balGoal/goalSum)*100:0,remain:goalSum>0?Math.max(goalSum-balGoal,0):0};
 }
 function renderTagGroups(list,act,dark){
   const groups=[];
@@ -5468,7 +5696,10 @@ function renderTagGroups(list,act,dark){
   list.innerHTML=groups.map((g,i)=>{
     const st=tagStats(g.ps),c=g.color,open=openTags.has(g.id);
     const style='--tc:'+c+';--tc2:'+adjustColor(c,28)+';--tcbg:'+hexAlpha(c,dark?0.22:0.12)+';--tcink:'+(dark?adjustColor(c,30):c)+';--i:'+i;
-    const chips='<span class="tag-chip">'+st.count+' projet'+(st.count>1?'s':'')+'</span>'+(st.withGoal>0?'<span class="tag-chip">Objectifs '+st.reached+'/'+st.withGoal+'</span><span class="tag-chip">Reste '+fmt(st.remain)+'</span>':'');
+    const mixed=st.savBal>0&&st.expBal>0;
+    const chips='<span class="tag-chip">'+st.count+' projet'+(st.count>1?'s':'')+'</span>'
+      +(mixed?'<span class="tag-chip">Ép. '+fmt(st.savBal)+' · Dép. '+fmt(st.expBal)+'</span>':'')
+      +(st.withGoal>0?'<span class="tag-chip">Objectifs '+st.reached+'/'+st.withGoal+'</span><span class="tag-chip">Reste '+fmt(st.remain)+'</span>':'');
     return '<div class="tag-group'+(open?' open':'')+(anim?' enter':'')+'" data-tag="'+g.id+'" style="'+style+'">'
       +'<button type="button" class="tag-head" aria-expanded="'+(open?'true':'false')+'"><div class="tag-ico">'+iconSvg(g.icon,27)+'</div><div class="tag-main"><div class="tag-name">'+esc(g.name)+'</div><div class="tag-balrow"><span class="tag-bal">'+money(st.bal)+'</span><span class="tag-lbl">solde</span></div><div class="tag-chips">'+chips+'</div></div>'+chev+'</button>'
       +(st.withGoal>0?'<div class="tag-bar"><i data-w="'+st.pct.toFixed(1)+'" style="width:'+(anim?'0':st.pct.toFixed(1))+'%"></i></div>':'')
@@ -5648,6 +5879,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   document.getElementById('editBtn').addEventListener('click',()=>openProjectSheet(true));
   document.getElementById('dBody').addEventListener('click',async e=>{
+    const kt=e.target.closest('.kind-tog button[data-k]');
+    if(kt){const p0=getProject(currentProjectId);if(p0)setProjectKind(p0.id,kt.dataset.k);return;}
     const hit=e.target.closest('.pt-hit');
     if(hit){
       const svg=hit.closest('svg');
@@ -5708,6 +5941,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('saveRealize').addEventListener('click',saveRealize);
   document.getElementById('rzAmount').addEventListener('input',e=>{const el=e.target;const raw=el.value.replace(/[^0-9]/g,'');const v=raw?fmt(Number(raw)):'';if(el.value!==v)el.value=v;updateRealizeSummary();});
   document.getElementById('homeTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;homeTab=b.dataset.tab;tagAnimate=true;buzz(8);window.scrollTo(0,0);renderList();});
+  const hkf=document.getElementById('homeKindFilter');
+  if(hkf)hkf.addEventListener('click',e=>{const b=e.target.closest('button[data-kind]');if(!b)return;homeKindFilter=b.dataset.kind;tagAnimate=true;buzz(8);renderList();});
   document.getElementById('installBtn').addEventListener('click',handleInstall);
 
   document.getElementById('payrollCard').addEventListener('click',openPayrollSheet);
@@ -5796,6 +6031,12 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('pChallengePreset').addEventListener('change',e=>applyChallengePreset(e.target.value));
   document.getElementById('pChallengeMode').addEventListener('change',()=>{updateChallengeIncrementVisibility();updateChallengePreview();});
   ['pChallengeUnit','pChallengeTotal','pChallengeBase','pChallengeIncrement'].forEach(id=>{document.getElementById(id).addEventListener('input',updateChallengePreview);document.getElementById(id).addEventListener('change',updateChallengePreview);});
+  const pkp=document.getElementById('pKindPicker');
+  if(pkp)pkp.addEventListener('click',e=>{
+    const b=e.target.closest('.kind-opt');if(!b)return;
+    projectKind=(b.dataset.k==='expense'?'expense':'saving');
+    buzz(8);renderProjectKindPicker();
+  });
   document.getElementById('saveProject').addEventListener('click',()=>{
     const nameInput=document.getElementById('pName'),name=nameInput.value.trim();
     if(!name){nameInput.classList.add('invalid');nameInput.focus();setTimeout(()=>nameInput.classList.remove('invalid'),1600);return;}
@@ -5805,9 +6046,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     const shared=document.getElementById('pShared').classList.contains('on');
     const challenge=readChallengeFromForm();
     if(reminder!=='off'&&'Notification' in window&&Notification.permission!=='granted'){requestNotifPermission().then(()=>updateNotifUI());}
-    if(projectEditMode){const p=getProject(currentProjectId);if(p){p.name=name;p.goal=goal;p.deadline=deadline;p.reminder=reminder;p.shared=shared;p.icon=selectedIcon;p.color=selectedColor;p.challenge=challenge;p.tagId=projectTagId;}}
-    else state.projects.unshift({id:uid(),name,icon:selectedIcon,color:selectedColor,goal,deadline,reminder,lastReminder:0,shared,participants:[],challenge,transactions:[],tagId:projectTagId,created:Date.now()});
+    let editedCloud=false;
+    if(projectEditMode){const p=getProject(currentProjectId);if(p){p.name=name;p.kind=projectKind;p.goal=goal;p.deadline=deadline;p.reminder=reminder;p.shared=shared;p.icon=selectedIcon;p.color=selectedColor;p.challenge=challenge;p.tagId=projectTagId;editedCloud=!!(p.cloud&&p.cloud.id);}}
+    else state.projects.unshift({id:uid(),name,kind:projectKind,icon:selectedIcon,color:selectedColor,goal,deadline,reminder,lastReminder:0,shared,participants:[],challenge,transactions:[],tagId:projectTagId,created:Date.now()});
     save();closeSheet('projectSheet');buzz(20);
+    if(editedCloud)try{if(cloudSess)sharedPushOwned();}catch(e){}
     if(projectEditMode)renderDetail();
     renderList();
   });
@@ -5859,16 +6102,26 @@ document.addEventListener('DOMContentLoaded',()=>{
       return;
     }
     if(pendingMode==='out'){
+      const exp=isExpense(p);
       if(!note){
         noteEl.style.borderColor='var(--danger)';noteEl.focus();buzz();
         setTimeout(()=>{noteEl.style.borderColor='';},1600);
-        showToast('Indiquez le motif du retrait.');
+        showToast(exp?'Indiquez le motif du paiement.':'Indiquez le motif du retrait.');
         return;
       }
       const after=before-raw;
-      let msg='Retirer '+money(raw)+' du projet « '+p.name+' » ?\n\nSolde après retrait : '+money(after)+'.';
-      if(after<0)msg='Le retrait de '+money(raw)+' dépasse le solde ('+money(before)+').\n\nLe solde passera à '+money(after)+'. Continuer ?';
-      const conf=await askModal({title:after<0?'Retrait supérieur au solde':'Confirmer le retrait',msg:msg,okLabel:after<0?'Retirer quand même':'Retirer',okTone:after<0?'danger':'primary'});
+      let msg=exp
+        ?'Payer '+money(raw)+' sur la dépense « '+p.name+' » ?\n\nProvision restante après paiement : '+money(after)+'.'
+        :'Retirer '+money(raw)+' du projet « '+p.name+' » ?\n\nSolde après retrait : '+money(after)+'.';
+      if(after<0)msg=exp
+        ?'Le paiement de '+money(raw)+' dépasse la provision ('+money(before)+').\n\nLe solde passera à '+money(after)+'. Continuer ?'
+        :'Le retrait de '+money(raw)+' dépasse le solde ('+money(before)+').\n\nLe solde passera à '+money(after)+'. Continuer ?';
+      const conf=await askModal({
+        title:after<0?(exp?'Paiement supérieur à la provision':'Retrait supérieur au solde'):(exp?'Confirmer le paiement':'Confirmer le retrait'),
+        msg:msg,
+        okLabel:after<0?(exp?'Payer quand même':'Retirer quand même'):(exp?'Payer':'Retirer'),
+        okTone:after<0?'danger':'primary'
+      });
       if(!conf||!conf.ok)return;
     }
     const nt={id:uid(),amount,note,contributorId:pendingContributorId,categoryId:pendingMode==='out'?pendingCategoryId:null,date:when};

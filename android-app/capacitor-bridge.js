@@ -287,15 +287,23 @@
         ? window.doneProjects()
         : stObj.projects.filter(function (p) { return p && p.realized; });
 
-      var total = (typeof window.totalSaved === 'function') ? window.totalSaved() : 0;
+      var hasExp = (typeof window.hasExpenseProjects === 'function')
+        ? window.hasExpenseProjects()
+        : stObj.projects.some(function (p) { return p && p.kind === 'expense'; });
+      var total = hasExp && typeof window.headerMainAmount === 'function'
+        ? window.headerMainAmount()
+        : ((typeof window.totalSaved === 'function') ? window.totalSaved() : 0);
       var cash = (typeof window.cashBalance === 'function') ? window.cashBalance() : 0;
       var ms = (typeof window.monthlySavings === 'function') ? window.monthlySavings() : { cur: 0, prev: 0 };
       var stats = (typeof window.tagStats === 'function')
         ? window.tagStats(act)
         : { pct: 0, reached: 0, withGoal: 0, remain: 0 };
 
+      var savCount = act.filter(function (p) { return !p.kind || p.kind !== 'expense'; }).length;
+      var expCount = act.filter(function (p) { return p.kind === 'expense'; }).length;
       var projectsSummary = act.length + ' projet' + (act.length > 1 ? 's' : '') + ' en cours' +
-        (done.length ? ' · ' + done.length + ' réalisé' + (done.length > 1 ? 's' : '') : '');
+        (expCount ? ' (' + savCount + ' ép. · ' + expCount + ' dép.)' : '') +
+        (done.length ? ' · ' + done.length + (expCount && !savCount ? ' soldé' : ' terminé') + (done.length > 1 ? 's' : '') : '');
 
       // Meilleur projet en cours (le plus proche d'être complété ou avec le plus gros solde)
       var top = null;
@@ -314,17 +322,18 @@
       if (top) {
         var b = safeBalance(top);
         var g = Number(top.goal) || 0;
+        var isExp = top.kind === 'expense';
         topId = String(top.id || '');
         topName = String(top.name || 'Projet');
         topBal = safeMoney(b);
         topPct = g > 0 ? Math.min(100, Math.max(0, Math.round(b / g * 100))) : 0;
         if (g > 0) {
-          topGoal = 'Objectif ' + safeMoney(g);
+          topGoal = (isExp ? 'Budget ' : 'Objectif ') + safeMoney(g);
           var rem = Math.max(0, g - b);
-          topRest = rem > 0 ? 'Reste ' + safeMoney(rem) : 'Objectif atteint !';
+          topRest = rem > 0 ? 'Reste ' + safeMoney(rem) : (isExp ? 'Budget atteint !' : 'Objectif atteint !');
         } else {
-          topGoal = 'Objectif libre';
-          topRest = 'Épargne libre';
+          topGoal = isExp ? 'Budget libre' : 'Objectif libre';
+          topRest = isExp ? 'Provisionnement libre' : 'Épargne libre';
         }
       }
 
@@ -559,10 +568,11 @@
       }
       if (!at) return;
 
+      var isExp = p.kind === 'expense';
       list.push({
         id: id,
         title: 'Tirelire — ' + (p.name || 'Projet'),
-        body: 'Solde actuel : ' + safeMoney(safeBalance(p)) + '. Pensez à épargner !',
+        body: (isExp ? 'Provision actuelle : ' : 'Solde actuel : ') + safeMoney(safeBalance(p)) + (isExp ? '. Pensez à provisionner cette dépense !' : '. Pensez à épargner !'),
         channelId: CHANNEL_ID,
         smallIcon: 'ic_stat_tirelire',
         iconColor: '#2E7D52',
